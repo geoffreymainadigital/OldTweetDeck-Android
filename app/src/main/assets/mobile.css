@@ -148,25 +148,24 @@ body#injected-body {
 
 /* ==========================================================================
  * Glassmorphism UI mode (.otd-glass-mode on <body>)
- * Frosted blur is applied strictly to fixed chrome (sidebar, sticky headers,
- * drawers, modals, dropdowns) to preserve smooth 60fps scrolling & crisp text.
+ * IMPORTANT: Do NOT set backdrop-filter on .app-header / .app-header-inner,
+ * because .dropdown-menu is a child of .app-header and nested backdrop-filter
+ * creates a Chromium Backdrop Root that disables blur on the dropdown menu!
  * ========================================================================== */
 
 html.dark body.otd-glass-mode,
-body.otd-glass-mode .app-columns-container {
-    background: linear-gradient(155deg, #0d1520 0%, #132234 52%, #0e1c2b 100%) !important;
+html.dark body.otd-glass-mode .app-columns-container {
+    background: linear-gradient(155deg, #0c141e 0%, #132234 52%, #0e1c2b 100%) !important;
 }
 
 html.dark body.otd-glass-mode .app-header,
 html.dark body.otd-glass-mode .app-header-inner {
-    background-color: rgba(16, 26, 38, 0.72) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-    backdrop-filter: blur(16px) saturate(140%) !important;
+    background-color: #101b27 !important;
     border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
 
 html.dark body.otd-glass-mode .column {
-    background-color: rgba(18, 28, 40, 0.58) !important;
+    background-color: rgba(18, 28, 40, 0.62) !important;
     border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
 
@@ -177,20 +176,39 @@ html.dark body.otd-glass-mode .column-content {
 
 html.dark body.otd-glass-mode .column-header,
 html.dark body.otd-glass-mode .column-header-temp {
-    background-color: rgba(18, 29, 43, 0.74) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
-    backdrop-filter: blur(14px) saturate(140%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background-color: rgba(16, 27, 40, 0.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 html.dark body.otd-glass-mode .drawer,
 html.dark body.otd-glass-mode .mdl,
 html.dark body.otd-glass-mode .dropdown-menu {
-    background-color: rgba(18, 29, 43, 0.84) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-    backdrop-filter: blur(18px) saturate(150%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    background-color: rgba(18, 29, 43, 0.68) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+    color: #f7f9f9 !important;
+}
+
+html.dark body.otd-glass-mode .dropdown-menu [data-action],
+html.dark body.otd-glass-mode .dropdown-menu .release-notes-item {
+    color: #f7f9f9 !important;
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+}
+
+html.dark body.otd-glass-mode .dropdown-menu .non-selectable-item {
+    color: #8899a6 !important;
+    padding: 8px 18px !important;
+}
+
+html.dark body.otd-glass-mode .dropdown-menu .drp-h-divider {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    margin: 4px 0 !important;
 }
 
 html.dark body.otd-glass-mode .stream-item {
@@ -203,13 +221,44 @@ html:not(.dark) body.otd-glass-mode .app-columns-container {
 }
 
 html:not(.dark) body.otd-glass-mode .app-header,
+html:not(.dark) body.otd-glass-mode .app-header-inner {
+    background-color: #1c2938 !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
 html:not(.dark) body.otd-glass-mode .column-header,
-html:not(.dark) body.otd-glass-mode .column-header-temp,
+html:not(.dark) body.otd-glass-mode .column-header-temp {
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(15, 20, 25, 0.10) !important;
+}
+
 html:not(.dark) body.otd-glass-mode .drawer,
 html:not(.dark) body.otd-glass-mode .mdl,
 html:not(.dark) body.otd-glass-mode .dropdown-menu {
-    background-color: rgba(255, 255, 255, 0.78) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
-    backdrop-filter: blur(14px) saturate(140%) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(15, 20, 25, 0.12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 40px rgba(15, 20, 25, 0.18) !important;
+    color: #0f1419 !important;
+}
+
+html:not(.dark) body.otd-glass-mode .dropdown-menu [data-action],
+html:not(.dark) body.otd-glass-mode .dropdown-menu .release-notes-item {
+    color: #0f1419 !important;
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+}
+
+html:not(.dark) body.otd-glass-mode .dropdown-menu .non-selectable-item {
+    color: #536471 !important;
+    padding: 8px 18px !important;
+}
+
+html:not(.dark) body.otd-glass-mode .dropdown-menu .drp-h-divider {
+    background-color: rgba(15, 20, 25, 0.10) !important;
+    margin: 4px 0 !important;
 }

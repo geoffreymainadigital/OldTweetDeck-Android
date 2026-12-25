@@ -29,11 +29,12 @@
         document.body && document.body.click();
     }
 
-    function makeItem(label, onClick) {
+    function makeItem(actionName, label, onClick) {
         var li = document.createElement("li");
         li.className = "is-selectable otd-android-menu-item";
         var a = document.createElement("a");
         a.href = "#";
+        a.setAttribute("data-action", actionName);
         a.textContent = label;
         a.addEventListener("click", function (e) {
             e.preventDefault();
@@ -47,40 +48,56 @@
     function injectIntoSettingsDropdown(menu) {
         if (!menu || menu.getAttribute("data-otd-android-injected") === "1") return;
         // Identify TweetDeck's settings dropdown (topbar_menu)
+        var signOutLink = menu.querySelector('[data-action="signOut"]');
         var isSettingsMenu = !!(
-            menu.querySelector('[data-action="settings"]') ||
-            menu.querySelector('[data-action="keyboardShortcutList"]') ||
-            menu.querySelector('[data-action="signOut"]')
+            signOutLink ||
+            menu.querySelector('[data-action="globalSettings"]') ||
+            menu.querySelector('[data-action="keyboardShortcutList"]')
         );
         if (!isSettingsMenu) return;
 
         var ul = menu.querySelector("ul") || menu;
         menu.setAttribute("data-otd-android-injected", "1");
+        menu.classList.add("otd-unified-settings-menu");
+
+        // Remove duplicate TweetDeck "Log out" item & its preceding divider so Sign Out appears once cleanly
+        var signOutLi = signOutLink ? signOutLink.closest("li") : null;
+        if (signOutLi && signOutLi.parentNode === ul) {
+            var prev = signOutLi.previousElementSibling;
+            if (prev && prev.classList.contains("drp-h-divider")) {
+                ul.removeChild(prev);
+            }
+            ul.removeChild(signOutLi);
+        }
 
         var divider = document.createElement("li");
         divider.className = "drp-h-divider";
         ul.appendChild(divider);
 
-        ul.appendChild(makeItem("Reload TweetDeck", function () {
+        ul.appendChild(makeItem("otd-reload", "Reload TweetDeck", function () {
             closeDropdown(menu);
             var b = getBridge();
             if (b && typeof b.reloadApp === "function") b.reloadApp();
             else window.location.reload();
         }));
 
-        ul.appendChild(makeItem(isDesktop() ? "Switch to Mobile Layout" : "Switch to Desktop Layout", function () {
+        ul.appendChild(makeItem("otd-toggle-layout", isDesktop() ? "Switch to Mobile Layout" : "Switch to Desktop Layout", function () {
             closeDropdown(menu);
             var b = getBridge();
             if (b && typeof b.toggleLayoutMode === "function") b.toggleLayoutMode();
         }));
 
-        ul.appendChild(makeItem(isGlass() ? "Switch to Classic UI" : "Switch to Glass UI", function () {
+        ul.appendChild(makeItem("otd-toggle-glass", isGlass() ? "Switch to Classic UI" : "Switch to Glass UI", function () {
             closeDropdown(menu);
             var b = getBridge();
             if (b && typeof b.toggleGlassMode === "function") b.toggleGlassMode();
         }));
 
-        ul.appendChild(makeItem("Sign Out / Reset Session", function () {
+        var signOutDivider = document.createElement("li");
+        signOutDivider.className = "drp-h-divider";
+        ul.appendChild(signOutDivider);
+
+        ul.appendChild(makeItem("otd-sign-out", "Sign Out / Reset Session", function () {
             closeDropdown(menu);
             var b = getBridge();
             if (b && typeof b.signOut === "function") b.signOut();
