@@ -147,45 +147,139 @@ body#injected-body {
 }
 
 /* ==========================================================================
- * Glassmorphism UI mode (.otd-glass-mode on <body>)
- * IMPORTANT: Do NOT set backdrop-filter on .app-header / .app-header-inner,
- * because .dropdown-menu is a child of .app-header and nested backdrop-filter
- * creates a Chromium Backdrop Root that disables blur on the dropdown menu!
+ * Full-Application Glassmorphism UI Mode (.otd-glass-mode on <body>)
+ *
+ * Architecture notes for Chromium Android WebView:
+ * 1. Rich ambient mesh gradient on body/.application/.app-columns-container
+ *    provides visual depth behind all frosted surfaces.
+ * 2. Sidebar glass uses .app-header::before (sibling of .dropdown-menu, NOT
+ *    an ancestor) so .app-header never creates a Backdrop Root that blocks
+ *    .dropdown-menu from blurring tweets behind it.
+ * 3. Tweets stay naturally integrated into the frosted timeline surface with
+ *    subtle translucent hairline dividers (no individual tweet-card boxing).
  * ========================================================================== */
 
-html.dark body.otd-glass-mode,
-html.dark body.otd-glass-mode .app-columns-container {
-    background: linear-gradient(155deg, #0c141e 0%, #132234 52%, #0e1c2b 100%) !important;
+/* Shared structural polish in Glass UI */
+body.otd-glass-mode .app-header {
+    background: transparent !important;
+    position: fixed !important;
 }
 
-html.dark body.otd-glass-mode .app-header,
-html.dark body.otd-glass-mode .app-header-inner {
-    background-color: #101b27 !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+body.otd-glass-mode .app-header-inner {
+    background: transparent !important;
 }
 
-html.dark body.otd-glass-mode .column {
-    background-color: rgba(18, 28, 40, 0.62) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+body.otd-glass-mode .app-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
 }
 
-html.dark body.otd-glass-mode .column-panel,
-html.dark body.otd-glass-mode .column-content {
+body.otd-glass-mode .column-panel,
+body.otd-glass-mode .column-content,
+body.otd-glass-mode .column-scroller,
+body.otd-glass-mode .column-detail,
+body.otd-glass-mode .column-detail-level-2,
+body.otd-glass-mode .stream-item,
+body.otd-glass-mode .js-stream-item,
+body.otd-glass-mode .tweet-detail-wrapper,
+body.otd-glass-mode .detail-view-inline,
+body.otd-glass-mode .conversation-event,
+body.otd-glass-mode .list-account,
+body.otd-glass-mode .mdl-content,
+body.otd-glass-mode .mdl-inner,
+body.otd-glass-mode .mdl-header,
+body.otd-glass-mode .compose-content,
+body.otd-glass-mode .accounts-drawer,
+body.otd-glass-mode .drawer-content {
     background-color: transparent !important;
 }
 
+body.otd-glass-mode .app-header .tweet-button {
+    box-shadow: 0 6px 18px rgba(29, 161, 242, 0.42) !important;
+}
+
+body.otd-glass-mode .app-header .column-nav-link.is-selected,
+body.otd-glass-mode .app-header .app-nav-tab.is-selected {
+    border-radius: 10px !important;
+}
+
+/* ===========================
+ * DARK THEME GLASSMORPHISM
+ * =========================== */
+
+html.dark body.otd-glass-mode,
+html.dark body.otd-glass-mode .application,
+html.dark body.otd-glass-mode .app-content,
+html.dark body.otd-glass-mode .app-columns-container {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(29, 161, 242, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
+        linear-gradient(155deg, #070d16 0%, #0e1c2e 52%, #0a1524 100%) !important;
+    background-attachment: fixed !important;
+}
+
+html.dark body.otd-glass-mode .app-header::before {
+    background-color: rgba(11, 20, 32, 0.66) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.11) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+html.dark body.otd-glass-mode .app-header .with-nav-border-t {
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark body.otd-glass-mode .app-header .column-nav-link.is-selected,
+html.dark body.otd-glass-mode .app-header .app-nav-tab.is-selected {
+    background-color: rgba(29, 161, 242, 0.16) !important;
+}
+
+html.dark body.otd-glass-mode .column {
+    background-color: rgba(13, 23, 36, 0.48) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
 html.dark body.otd-glass-mode .column-header,
-html.dark body.otd-glass-mode .column-header-temp {
-    background-color: rgba(16, 27, 40, 0.72) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
+html.dark body.otd-glass-mode .column-header-temp,
+html.dark body.otd-glass-mode .column-options,
+html.dark body.otd-glass-mode .facet-type {
+    background-color: rgba(14, 25, 40, 0.68) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22) !important;
+}
+
+html.dark body.otd-glass-mode .stream-item,
+html.dark body.otd-glass-mode .conversation-event,
+html.dark body.otd-glass-mode .list-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark body.otd-glass-mode .quoted-tweet {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 12px !important;
+}
+
+html.dark body.otd-glass-mode .app-search-fake,
+html.dark body.otd-glass-mode .search-input,
+html.dark body.otd-glass-mode .compose-text-container {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f7f9f9 !important;
 }
 
 html.dark body.otd-glass-mode .drawer,
 html.dark body.otd-glass-mode .mdl,
-html.dark body.otd-glass-mode .dropdown-menu {
-    background-color: rgba(18, 29, 43, 0.68) !important;
+html.dark body.otd-glass-mode .dropdown-menu,
+html.dark body.otd-glass-mode .popover {
+    background-color: rgba(16, 28, 44, 0.68) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -211,32 +305,84 @@ html.dark body.otd-glass-mode .dropdown-menu .drp-h-divider {
     margin: 4px 0 !important;
 }
 
-html.dark body.otd-glass-mode .stream-item {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
-}
+/* ===========================
+ * LIGHT THEME GLASSMORPHISM
+ * =========================== */
 
-/* Light theme Glassmorphism support */
+html:not(.dark) body.otd-glass-mode,
+html:not(.dark) body.otd-glass-mode .application,
+html:not(.dark) body.otd-glass-mode .app-content,
 html:not(.dark) body.otd-glass-mode .app-columns-container {
-    background: linear-gradient(155deg, #e8f1f8 0%, #f2f6fa 55%, #e4eef7 100%) !important;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(29, 161, 242, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(125, 211, 252, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(165, 180, 252, 0.20) 0%, transparent 50%),
+        linear-gradient(155deg, #d8e7f6 0%, #eaf2fa 50%, #dce9f5 100%) !important;
+    background-attachment: fixed !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-header,
-html:not(.dark) body.otd-glass-mode .app-header-inner {
-    background-color: #1c2938 !important;
-    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+html:not(.dark) body.otd-glass-mode .app-header::before {
+    background-color: rgba(242, 247, 253, 0.72) !important;
+    border-right: 1px solid rgba(15, 20, 25, 0.10) !important;
+    box-shadow: 4px 0 20px rgba(15, 20, 25, 0.08) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .app-header .app-nav-link,
+html:not(.dark) body.otd-glass-mode .app-header .app-nav-tab,
+html:not(.dark) body.otd-glass-mode .app-header .column-nav-link,
+html:not(.dark) body.otd-glass-mode .app-header .app-search-fake {
+    color: #1c2938 !important;
+}
+
+html:not(.dark) body.otd-glass-mode .app-header .with-nav-border-t {
+    border-top: 1px solid rgba(15, 20, 25, 0.10) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .app-header .column-nav-link.is-selected,
+html:not(.dark) body.otd-glass-mode .app-header .app-nav-tab.is-selected {
+    background-color: rgba(29, 161, 242, 0.14) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .column {
+    background-color: rgba(255, 255, 255, 0.56) !important;
+    border-right: 1px solid rgba(15, 20, 25, 0.08) !important;
 }
 
 html:not(.dark) body.otd-glass-mode .column-header,
-html:not(.dark) body.otd-glass-mode .column-header-temp {
-    background-color: rgba(255, 255, 255, 0.72) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
+html:not(.dark) body.otd-glass-mode .column-header-temp,
+html:not(.dark) body.otd-glass-mode .column-options,
+html:not(.dark) body.otd-glass-mode .facet-type {
+    background-color: rgba(255, 255, 255, 0.68) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
     border-bottom: 1px solid rgba(15, 20, 25, 0.10) !important;
+    box-shadow: 0 4px 16px rgba(15, 20, 25, 0.06) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .stream-item,
+html:not(.dark) body.otd-glass-mode .conversation-event,
+html:not(.dark) body.otd-glass-mode .list-item {
+    border-bottom: 1px solid rgba(15, 20, 25, 0.08) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .quoted-tweet {
+    background-color: rgba(255, 255, 255, 0.48) !important;
+    border: 1px solid rgba(15, 20, 25, 0.10) !important;
+    border-radius: 12px !important;
+}
+
+html:not(.dark) body.otd-glass-mode .app-search-fake,
+html:not(.dark) body.otd-glass-mode .search-input,
+html:not(.dark) body.otd-glass-mode .compose-text-container {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border: 1px solid rgba(15, 20, 25, 0.12) !important;
+    color: #0f1419 !important;
 }
 
 html:not(.dark) body.otd-glass-mode .drawer,
 html:not(.dark) body.otd-glass-mode .mdl,
-html:not(.dark) body.otd-glass-mode .dropdown-menu {
+html:not(.dark) body.otd-glass-mode .dropdown-menu,
+html:not(.dark) body.otd-glass-mode .popover {
     background-color: rgba(255, 255, 255, 0.72) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
