@@ -1,0 +1,26 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & machine-specific config
+local.properties
+.env
+.env.*
+
+# Release signing keystores
+*.jks
+*.keystore
+keystore.properties
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Upstream reference checkout (do not commit nested repo)
+OldTweetDeck-src/

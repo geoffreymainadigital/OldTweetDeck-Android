@@ -1,0 +1,215 @@
+/* Mobile layout overrides for OldTweetDeck on Android phones.
+ * Disabled automatically if body has .otd-desktop-mode or on wide screens (> 768px).
+ */
+
+html,
+body {
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Match Android dark theme before TweetDeck finishes hydrating */
+body#injected-body {
+    background-color: #15202b;
+}
+
+@media (max-width: 768px) {
+    body:not(.otd-desktop-mode) .app-header,
+    html.dark body:not(.otd-desktop-mode) .app-header {
+        width: 52px !important;
+    }
+
+    body:not(.otd-desktop-mode) .app-header .app-header-inner,
+    html.dark body:not(.otd-desktop-mode) .app-header .app-header-inner {
+        width: 52px !important;
+        padding: 8px 6px !important;
+    }
+
+    body:not(.otd-desktop-mode) .app-header .hide-condensed,
+    body:not(.otd-desktop-mode) .app-header .tweet-button .label,
+    body:not(.otd-desktop-mode) .app-header .invisible-in-contracted-header,
+    body:not(.otd-desktop-mode) .app-header a[data-action="change-sidebar-width"],
+    body:not(.otd-desktop-mode) .column-nav-flyout,
+    body:not(.otd-desktop-mode) .js-column-nav-flyout,
+    body:not(.otd-desktop-mode) .tooltip {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    body:not(.otd-desktop-mode) .app-header .app-nav-link,
+    body:not(.otd-desktop-mode) .app-header .app-nav-tab {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        text-align: center !important;
+    }
+
+    body:not(.otd-desktop-mode) .app-content,
+    html.dark body:not(.otd-desktop-mode) .app-content {
+        left: 52px !important;
+    }
+
+    /* Smooth horizontal snap-scrolling, one full column per phone screen */
+    body:not(.otd-desktop-mode) .app-columns-container {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    body:not(.otd-desktop-mode) .app-columns {
+        padding: 0 !important;
+    }
+
+    body:not(.otd-desktop-mode) .column,
+    body:not(.otd-desktop-mode) .is-narrow-columns .column,
+    body:not(.otd-desktop-mode) .is-wide-columns .column,
+    html.dark body:not(.otd-desktop-mode) .column {
+        width: calc(100vw - 52px) !important;
+        min-width: calc(100vw - 52px) !important;
+        max-width: calc(100vw - 52px) !important;
+        margin: 0 !important;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    /* Smooth vertical scrolling inside columns */
+    body:not(.otd-desktop-mode) .column-scroller {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+    }
+
+    /* Compose & search drawers fit cleanly within the viewport */
+    body:not(.otd-desktop-mode) .drawer,
+    body:not(.otd-desktop-mode) .drawer.wide,
+    html.dark body:not(.otd-desktop-mode) .drawer,
+    html.dark body:not(.otd-desktop-mode) .drawer.wide {
+        width: calc(100vw - 52px) !important;
+        max-width: calc(100vw - 52px) !important;
+        left: calc(-100vw + 52px) !important;
+    }
+
+    body:not(.otd-desktop-mode) .is-open .app-content,
+    body:not(.otd-desktop-mode) .app-content.is-open {
+        -webkit-transform: translateX(calc(100vw - 52px)) !important;
+        transform: translateX(calc(100vw - 52px)) !important;
+    }
+
+    /* Modals & dialogs fit phone width */
+    body:not(.otd-desktop-mode) .ovl,
+    body:not(.otd-desktop-mode) .ovl-plain {
+        padding: 8px !important;
+        overflow-y: auto !important;
+    }
+
+    body:not(.otd-desktop-mode) .mdl,
+    html.dark body:not(.otd-desktop-mode) .mdl {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: 92vh !important;
+        height: auto !important;
+        min-height: 240px;
+        overflow-y: auto !important;
+        margin: 8px auto !important;
+    }
+
+    body:not(.otd-desktop-mode) .mdl-column-med,
+    body:not(.otd-desktop-mode) .mdl-column-lrg,
+    body:not(.otd-desktop-mode) .mdl-column-rhs {
+        width: 100% !important;
+        float: none !important;
+    }
+
+    /* Prevent accidental input zoom and improve touch ergonomics */
+    body:not(.otd-desktop-mode) textarea,
+    body:not(.otd-desktop-mode) input[type="text"],
+    body:not(.otd-desktop-mode) input[type="search"] {
+        font-size: 16px !important;
+    }
+
+    body:not(.otd-desktop-mode) .tweet-action {
+        padding: 6px 8px !important;
+        min-height: 36px;
+        display: inline-flex !important;
+        align-items: center;
+    }
+
+    body:not(.otd-desktop-mode) .column-header-link,
+    body:not(.otd-desktop-mode) .js-column-back {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    body:not(.otd-desktop-mode) .media-img,
+    body:not(.otd-desktop-mode) .tweet-img img {
+        max-width: 100% !important;
+    }
+}
+
+/* ==========================================================================
+ * Glassmorphism UI mode (.otd-glass-mode on <body>)
+ * Frosted blur is applied strictly to fixed chrome (sidebar, sticky headers,
+ * drawers, modals, dropdowns) to preserve smooth 60fps scrolling & crisp text.
+ * ========================================================================== */
+
+html.dark body.otd-glass-mode,
+body.otd-glass-mode .app-columns-container {
+    background: linear-gradient(155deg, #0d1520 0%, #132234 52%, #0e1c2b 100%) !important;
+}
+
+html.dark body.otd-glass-mode .app-header,
+html.dark body.otd-glass-mode .app-header-inner {
+    background-color: rgba(16, 26, 38, 0.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html.dark body.otd-glass-mode .column {
+    background-color: rgba(18, 28, 40, 0.58) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html.dark body.otd-glass-mode .column-panel,
+html.dark body.otd-glass-mode .column-content {
+    background-color: transparent !important;
+}
+
+html.dark body.otd-glass-mode .column-header,
+html.dark body.otd-glass-mode .column-header-temp {
+    background-color: rgba(18, 29, 43, 0.74) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark body.otd-glass-mode .drawer,
+html.dark body.otd-glass-mode .mdl,
+html.dark body.otd-glass-mode .dropdown-menu {
+    background-color: rgba(18, 29, 43, 0.84) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark body.otd-glass-mode .stream-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Light theme Glassmorphism support */
+html:not(.dark) body.otd-glass-mode .app-columns-container {
+    background: linear-gradient(155deg, #e8f1f8 0%, #f2f6fa 55%, #e4eef7 100%) !important;
+}
+
+html:not(.dark) body.otd-glass-mode .app-header,
+html:not(.dark) body.otd-glass-mode .column-header,
+html:not(.dark) body.otd-glass-mode .column-header-temp,
+html:not(.dark) body.otd-glass-mode .drawer,
+html:not(.dark) body.otd-glass-mode .mdl,
+html:not(.dark) body.otd-glass-mode .dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}

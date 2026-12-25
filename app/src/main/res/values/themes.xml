@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.OldTweetDeck" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#1DA1F2</item>
+        <item name="colorPrimaryVariant">#0C85D0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#15202B</item>
+        <item name="android:windowBackground">#15202B</item>
+    </style>
+</resources>
