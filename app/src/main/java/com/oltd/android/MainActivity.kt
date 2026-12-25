@@ -481,13 +481,28 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openExternalIntent(url: String) {
+        if (!OtdUrlRouter.isSafeExternalScheme(url)) {
+            if (BuildConfig.DEBUG) Log.w(TAG, "Blocked unsafe external URI scheme")
+            return
+        }
         try {
             val intent = if (url.startsWith("intent://", ignoreCase = true)) {
-                Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
+                Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply {
+                    // Prevent intent:// links from targeting internal/unexported components or arbitrary actions
+                    action = Intent.ACTION_VIEW
+                    component = null
+                    selector = null
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                }
             } else {
-                Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                }
             }
-            intent.addCategory(Intent.CATEGORY_BROWSABLE)
+            if (intent.data != null && !OtdUrlRouter.isSafeExternalScheme(intent.data.toString())) {
+                if (BuildConfig.DEBUG) Log.w(TAG, "Blocked unsafe parsed intent data URI")
+                return
+            }
             startActivity(intent)
         } catch (_: Exception) {
             Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show()
@@ -634,14 +649,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     inner class OtdAndroidBridge {
-        @JavascriptInterface
-        fun isDesktopMode(): Boolean = this@MainActivity.isDesktopMode
+        private fun isTrustedCaller(): Boolean =
+            servedOtdShell && OtdUrlRouter.isTrustedBridgeOrigin(currentMainUrl)
 
         @JavascriptInterface
-        fun isGlassMode(): Boolean = this@MainActivity.isGlassMode
+        fun isDesktopMode(): Boolean {
+            if (!isTrustedCaller()) return false
+            return this@MainActivity.isDesktopMode
+        }
+
+        @JavascriptInterface
+        fun isGlassMode(): Boolean {
+            if (!isTrustedCaller()) return false
+            return this@MainActivity.isGlassMode
+        }
 
         @JavascriptInterface
         fun reloadApp() {
+            if (!isTrustedCaller()) return
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 servedOtdShell = false
@@ -654,6 +679,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun toggleLayoutMode() {
+            if (!isTrustedCaller()) return
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 isDesktopMode = !isDesktopMode
@@ -663,6 +689,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun toggleGlassMode() {
+            if (!isTrustedCaller()) return
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 isGlassMode = !isGlassMode
@@ -672,6 +699,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun signOut() {
+            if (!isTrustedCaller()) return
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
                     clearSessionAndRelogin(R.string.session_cleared)
@@ -681,6 +709,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun onAuthExpired() {
+            if (!isTrustedCaller()) return
             if (authExpiryHandled) return
             authExpiryHandled = true
             runOnUiThread {

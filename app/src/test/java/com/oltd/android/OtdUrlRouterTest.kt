@@ -58,4 +58,33 @@ class OtdUrlRouterTest {
         assertTrue(OtdUrlRouter.isSameHost("https://X.COM/i/tweetdeck", "https://x.com/login"))
         assertFalse(OtdUrlRouter.isSameHost("https://expired-site.example/img.jpg", "https://x.com/i/tweetdeck"))
     }
+
+    @Test
+    fun isTrustedBridgeOrigin_allowsOnlyHttpsXTweetDeck() {
+        assertTrue(OtdUrlRouter.isTrustedBridgeOrigin("https://x.com/i/tweetdeck"))
+        assertTrue(OtdUrlRouter.isTrustedBridgeOrigin("https://x.com/i/tweetdeck?via_twitter_login=true"))
+
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin("http://x.com/i/tweetdeck"))
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin("https://x.com/login"))
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin("https://accounts.google.com/o/oauth2/auth"))
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin("https://client-api.arkoselabs.com/fc/gc/"))
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin("https://evil.com/i/tweetdeck"))
+        assertFalse(OtdUrlRouter.isTrustedBridgeOrigin(null))
+    }
+
+    @Test
+    fun isSafeExternalScheme_blocksLocalAndScriptSchemes() {
+        assertTrue(OtdUrlRouter.isSafeExternalScheme("https://example.com"))
+        assertTrue(OtdUrlRouter.isSafeExternalScheme("http://example.com"))
+        assertTrue(OtdUrlRouter.isSafeExternalScheme("mailto:user@example.com"))
+        assertTrue(OtdUrlRouter.isSafeExternalScheme("tel:+254700000000"))
+        assertTrue(OtdUrlRouter.isSafeExternalScheme("intent://example.com/#Intent;scheme=https;end"))
+
+        assertFalse(OtdUrlRouter.isSafeExternalScheme("file:///etc/passwd"))
+        assertFalse(OtdUrlRouter.isSafeExternalScheme("content://com.oltd.android/cookies"))
+        assertFalse(OtdUrlRouter.isSafeExternalScheme("javascript:alert(1)"))
+        assertFalse(OtdUrlRouter.isSafeExternalScheme("data:text/html,<script>alert(1)</script>"))
+        assertFalse(OtdUrlRouter.isSafeExternalScheme(""))
+        assertFalse(OtdUrlRouter.isSafeExternalScheme(null))
+    }
 }

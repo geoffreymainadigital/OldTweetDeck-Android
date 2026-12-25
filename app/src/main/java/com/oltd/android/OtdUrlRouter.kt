@@ -139,6 +139,22 @@ object OtdUrlRouter {
     }
 
     /**
+     * Returns true ONLY if the current main-frame URL is a trusted HTTPS TweetDeck origin
+     * allowed to invoke privileged OtdAndroidBridge methods.
+     */
+    fun isTrustedBridgeOrigin(rawUrl: String?): Boolean {
+        return isTweetDeckMainFrameRequest(rawUrl)
+    }
+
+    /**
+     * Rejects dangerous local/script URI schemes before launching external Android Intents.
+     */
+    fun isSafeExternalScheme(rawUrl: String?): Boolean {
+        val scheme = parseUri(rawUrl)?.scheme?.lowercase() ?: return false
+        return scheme in setOf("http", "https", "mailto", "tel", "intent")
+    }
+
+    /**
      * Compares normalized hostnames of two URLs (used to separate main-frame SSL errors
      * from third-party subresource SSL errors).
      */
