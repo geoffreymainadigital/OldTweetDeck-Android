@@ -165,8 +165,17 @@ body.otd-glass-mode .app-header {
     position: fixed !important;
 }
 
-body.otd-glass-mode .app-header-inner {
-    background: transparent !important;
+body.otd-glass-mode .app-header-inner,
+body.otd-glass-mode .app-navigator,
+body.otd-glass-mode .column-navigator,
+body.otd-glass-mode .column-nav-list,
+body.otd-glass-mode .column-nav-item,
+body.otd-glass-mode .column-nav-link,
+body.otd-glass-mode .app-nav-link,
+body.otd-glass-mode .app-nav-tab,
+body.otd-glass-mode .app-title {
+    background-color: transparent !important;
+    background-image: none !important;
 }
 
 body.otd-glass-mode .app-header::before {
