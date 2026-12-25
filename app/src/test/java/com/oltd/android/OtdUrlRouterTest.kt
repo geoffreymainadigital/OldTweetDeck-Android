@@ -87,4 +87,52 @@ class OtdUrlRouterTest {
         assertFalse(OtdUrlRouter.isSafeExternalScheme(""))
         assertFalse(OtdUrlRouter.isSafeExternalScheme(null))
     }
+
+    @Test
+    fun isAuthFlowUrl_coversXAuthAndThirdPartyOAuthHosts() {
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://x.com/login"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://x.com/i/flow/login"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://x.com/i/jf/onboarding/web?mode=login"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://x.com/account/login_verification"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://accounts.google.com/v3/signin/identifier"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://appleid.apple.com/auth/authorize"))
+        assertTrue(OtdUrlRouter.isAuthFlowUrl("https://client-api.arkoselabs.com/v2/challenge"))
+
+        assertFalse(OtdUrlRouter.isAuthFlowUrl("https://x.com/i/tweetdeck"))
+        assertFalse(OtdUrlRouter.isAuthFlowUrl("https://x.com/home"))
+        assertFalse(OtdUrlRouter.isAuthFlowUrl("https://evil-accounts.google.com.attacker.com/login"))
+        assertFalse(OtdUrlRouter.isAuthFlowUrl("https://example.com/login"))
+    }
+
+    @Test
+    fun isLocalAssetRequest_allowsOnlyHttpsXComAssetPrefix() {
+        assertTrue(OtdUrlRouter.isLocalAssetRequest("https://x.com/__otd_assets__/bundle.js"))
+        assertTrue(OtdUrlRouter.isLocalAssetRequest("https://x.com/__otd_assets__/solver.html"))
+        assertTrue(OtdUrlRouter.isLocalAssetRequest("https://x.com/__otd_assets__/android-ui.js"))
+
+        assertFalse(OtdUrlRouter.isLocalAssetRequest("http://x.com/__otd_assets__/bundle.js"))
+        assertFalse(OtdUrlRouter.isLocalAssetRequest("https://twitter.com/__otd_assets__/bundle.js"))
+        assertFalse(OtdUrlRouter.isLocalAssetRequest("https://x.com/i/tweetdeck"))
+        assertFalse(OtdUrlRouter.isLocalAssetRequest("https://evil.com/__otd_assets__/bundle.js"))
+    }
+
+    @Test
+    fun isLegacyTweetDeckHost_matchesAllLegacyDomains() {
+        assertTrue(OtdUrlRouter.isLegacyTweetDeckHost("tweetdeck.com"))
+        assertTrue(OtdUrlRouter.isLegacyTweetDeckHost("www.tweetdeck.com"))
+        assertTrue(OtdUrlRouter.isLegacyTweetDeckHost("tweetdeck.twitter.com"))
+        assertTrue(OtdUrlRouter.isLegacyTweetDeckHost("TWEETDECK.X.COM"))
+
+        assertFalse(OtdUrlRouter.isLegacyTweetDeckHost("x.com"))
+        assertFalse(OtdUrlRouter.isLegacyTweetDeckHost("fake-tweetdeck.com"))
+        assertFalse(OtdUrlRouter.isLegacyTweetDeckHost(null))
+    }
+
+    @Test
+    fun parseUri_handlesMalformedAndBlankInputsSafely() {
+        assertFalse(OtdUrlRouter.shouldKeepInWebView("ht tp://bad uri"))
+        assertFalse(OtdUrlRouter.shouldKeepInWebView(""))
+        assertFalse(OtdUrlRouter.shouldKeepInWebView(null))
+        assertFalse(OtdUrlRouter.isSameHost("ht tp://bad", "https://x.com"))
+    }
 }
