@@ -1,4 +1,4 @@
-﻿setTimeout(function () {
+setTimeout(function () {
     document.title = "TweetDeck";
 
     var icon = document.createElement("link");
@@ -444,7 +444,7 @@ document.body.addEventListener("click", function (e) {
             c = e || "en-US";
         });
         var u = /[a-zA-Z]/g,
-            d = "È¦ÆÆ‡á¸’á¸–Æ‘Æ“Ä¦ÄªÄ´Ä¶Ä¿á¸¾È Ç¾Æ¤ÉŠÅ˜ÅžÅ¦Å¬á¹¼áº†áºŠáºŽáº[\\]^_`È§Æ€Æˆá¸“á¸—Æ’É Ä§Ä«ÄµÄ·Å€á¸¿ÆžÇ¿Æ¥É‹Å™ÅŸÅ§Å­á¹½áº‡áº‹áºáº‘",
+            d = "ȦƁƇḒḖƑƓĦĪĴĶĿḾȠǾƤɊŘŞŦŬṼẆẊẎẐ[\\]^_`ȧƀƈḓḗƒɠħīĵķŀḿƞǿƥɋřşŧŭṽẇẋẏẑ",
             h = function (e, t) {
                 return e.replace(u, function (e) {
                     return t.charAt(e.charCodeAt(0) - 65);
@@ -1520,7 +1520,7 @@ document.body.addEventListener("click", function (e) {
                 truncateText: function (e, t, i, n, s, r) {
                     var a;
                     if (
-                        ((t = void 0 == t ? "â€¦" : t), (n = n || 0), (r = r || 0), e.length > i + n)
+                        ((t = void 0 == t ? "…" : t), (n = n || 0), (r = r || 0), e.length > i + n)
                     ) {
                         var o = e.indexOf(" ", i - r - 1);
                         -1 != o && (i = Math.min(i, o + 1)),
@@ -1750,7 +1750,7 @@ document.body.addEventListener("click", function (e) {
                 },
                 prettyTimeString: function (e) {
                     return (0, h.default)(
-                        "{{hours12}}:{{minutes}}{{amPm}} Â· {{day}} {{month}} {{fullYear}}",
+                        "{{hours12}}:{{minutes}}{{amPm}} · {{day}} {{month}} {{fullYear}}",
                         TD.util.prettyTime(e)
                     );
                 },
@@ -3819,7 +3819,7 @@ document.body.addEventListener("click", function (e) {
                             t.component = "replied_by";
                             break;
                         default:
-                            throw new Error("Social proof type â€œ" + e + "â€ not recognised");
+                            throw new Error("Social proof type “" + e + "” not recognised");
                     }
                     b(t);
                 }),
@@ -5490,7 +5490,7 @@ document.body.addEventListener("click", function (e) {
                 },
             },
         ]);
-        var c = (t.MATCH_DELIMITER = "<>>BANANâˆ†ANAÂ¬NA!!!â„¢â€¢");
+        var c = (t.MATCH_DELIMITER = "<>>BANAN∆ANA¬NA!!!™•");
 
         function u() {
             return h(l);
@@ -6265,7 +6265,7 @@ document.body.addEventListener("click", function (e) {
             (t.getFormattedDateTime = function () {
                 var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                     t = e.fullMonth ? "MMMM" : "MMM";
-                return (0, r.default)(e.time).format("h:mm A [Â·] ddd D " + t + " YYYY");
+                return (0, r.default)(e.time).format("h:mm A [·] ddd D " + t + " YYYY");
             }),
             (t.convertDateToSeconds = function (e) {
                 e || (e = new Date());
@@ -9709,9 +9709,9 @@ document.body.addEventListener("click", function (e) {
                 "|": "vertical-line",
                 "}": "right-curly-bracket",
                 "~": "tilde",
-                "â€œ": "left-double-quotation-mark",
-                "â€": "right-double-quotation-mark",
-                "â™¦": "black-diamond-suit",
+                "“": "left-double-quotation-mark",
+                "”": "right-double-quotation-mark",
+                "♦": "black-diamond-suit",
             },
             c = new RegExp(
                 "[" +
@@ -9786,7 +9786,7 @@ document.body.addEventListener("click", function (e) {
                                     this.placeType.code)
                                 ) {
                                     case a.TOWN:
-                                        (this.label = "â€”" + this.name),
+                                        (this.label = "—" + this.name),
                                             (this.sortString = this.country + this.name),
                                             (this.isTown = !0);
                                         break;
@@ -10755,42 +10755,42 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "am",
                         localized_name: (0, s.default)("Amharic"),
-                        name: "áŠ áˆ›áˆ­áŠ›",
+                        name: "አማርኛ",
                     },
                     {
                         code: "ar",
                         localized_name: (0, s.default)("Arabic"),
-                        name: "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©",
+                        name: "العربية",
                     },
                     {
                         code: "bg",
                         localized_name: (0, s.default)("Bulgarian"),
-                        name: "Ð‘ÑŠÐ»Ð³Ð°Ñ€ÑÐºÐ¸",
+                        name: "Български",
                     },
                     {
                         code: "bn",
                         localized_name: (0, s.default)("Bengali"),
-                        name: "à¦¬à¦¾à¦‚à¦²à¦¾",
+                        name: "বাংলা",
                     },
                     {
                         code: "bo",
                         localized_name: (0, s.default)("Tibetan"),
-                        name: "à½–à½¼à½‘à¼‹à½¦à¾à½‘",
+                        name: "བོད་སྐད",
                     },
                     {
                         code: "ca",
                         localized_name: (0, s.default)("Catalan"),
-                        name: "CatalÃ ",
+                        name: "Català",
                     },
                     {
                         code: "chr",
                         localized_name: (0, s.default)("Cherokee"),
-                        name: "á£áŽ³áŽ©",
+                        name: "ᏣᎳᎩ",
                     },
                     {
                         code: "cs",
                         localized_name: (0, s.default)("Czech"),
-                        name: "ÄeÅ¡tina",
+                        name: "čeština",
                     },
                     {
                         code: "da",
@@ -10805,12 +10805,12 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "dv",
                         localized_name: (0, s.default)("Maldivian"),
-                        name: "Þ‹Þ¨ÞˆÞ¬Þ€Þ¨",
+                        name: "ދިވެހި",
                     },
                     {
                         code: "el",
                         localized_name: (0, s.default)("Greek"),
-                        name: "Î•Î»Î»Î·Î½Î¹ÎºÎ¬",
+                        name: "Ελληνικά",
                     },
                     {
                         code: "en",
@@ -10820,7 +10820,7 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "es",
                         localized_name: (0, s.default)("Spanish"),
-                        name: "EspaÃ±ol",
+                        name: "Español",
                     },
                     {
                         code: "et",
@@ -10830,7 +10830,7 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "fa",
                         localized_name: (0, s.default)("Persian"),
-                        name: "ÙØ§Ø±Ø³ÛŒ",
+                        name: "فارسی",
                     },
                     {
                         code: "fi",
@@ -10840,28 +10840,28 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "fr",
                         localized_name: (0, s.default)("French"),
-                        name: "FranÃ§ais",
+                        name: "Français",
                     },
                     {
                         code: "gu",
                         localized_name: (0, s.default)("Gujarati"),
-                        name: "àª—à«àªœàª°àª¾àª¤à«€",
+                        name: "ગુજરાતી",
                     },
                     {
                         code: "iw",
                         actual_code: "he",
                         localized_name: (0, s.default)("Hebrew"),
-                        name: "×¢×‘×¨×™×ª",
+                        name: "עברית",
                     },
                     {
                         code: "hi",
                         localized_name: (0, s.default)("Hindi"),
-                        name: "à¤¹à¤¿à¤‚à¤¦à¥€",
+                        name: "हिंदी",
                     },
                     {
                         code: "ht",
                         localized_name: (0, s.default)("Haitian Creole"),
-                        name: "KreyÃ²l ayisyen",
+                        name: "Kreyòl ayisyen",
                     },
                     {
                         code: "hu",
@@ -10871,7 +10871,7 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "hy",
                         localized_name: (0, s.default)("Armenian"),
-                        name: "Õ€Õ¡ÕµÕ¥Ö€Õ¥Õ¶",
+                        name: "Հայերեն",
                     },
                     {
                         code: "in",
@@ -10882,7 +10882,7 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "is",
                         localized_name: (0, s.default)("Icelandic"),
-                        name: "Ãslenska",
+                        name: "Íslenska",
                     },
                     {
                         code: "it",
@@ -10892,62 +10892,62 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "iu",
                         localized_name: (0, s.default)("Inuktitut"),
-                        name: "áƒá“„á’ƒá‘Žá‘á‘¦",
+                        name: "ᐃᓄᒃᑎᑐᑦ",
                     },
                     {
                         code: "ja",
                         localized_name: (0, s.default)("Japanese"),
-                        name: "æ—¥æœ¬èªž",
+                        name: "日本語",
                     },
                     {
                         code: "ka",
                         localized_name: (0, s.default)("Georgian"),
-                        name: "áƒ¥áƒáƒ áƒ—áƒ£áƒšáƒ˜",
+                        name: "ქართული",
                     },
                     {
                         code: "km",
                         localized_name: (0, s.default)("Khmer"),
-                        name: "ážáŸ’áž˜áŸ‚ážš",
+                        name: "ខ្មែរ",
                     },
                     {
                         code: "kn",
                         localized_name: (0, s.default)("Kannada"),
-                        name: "à²•à²¨à³à²¨à²¡",
+                        name: "ಕನ್ನಡ",
                     },
                     {
                         code: "ko",
                         localized_name: (0, s.default)("Korean"),
-                        name: "í•œêµ­ì–´",
+                        name: "한국어",
                     },
                     {
                         code: "lo",
                         localized_name: (0, s.default)("Lao"),
-                        name: "àº¥àº²àº§",
+                        name: "ລາວ",
                     },
                     {
                         code: "lt",
                         localized_name: (0, s.default)("Lithuanian"),
-                        name: "LietuviÅ³",
+                        name: "Lietuvių",
                     },
                     {
                         code: "lv",
                         localized_name: (0, s.default)("Latvian"),
-                        name: "latvieÅ¡u valoda",
+                        name: "latviešu valoda",
                     },
                     {
                         code: "ml",
                         localized_name: (0, s.default)("Malayalam"),
-                        name: "à´®à´²à´¯à´¾à´³à´‚",
+                        name: "മലയാളം",
                     },
                     {
                         code: "my",
                         localized_name: (0, s.default)("Myanmar"),
-                        name: "á€™á€¼á€”á€ºá€™á€¬á€˜á€¬á€žá€¬",
+                        name: "မြန်မာဘာသာ",
                     },
                     {
                         code: "ne",
                         localized_name: (0, s.default)("Nepali"),
-                        name: "à¤¨à¥‡à¤ªà¤¾à¤²à¥€",
+                        name: "नेपाली",
                     },
                     {
                         code: "nl",
@@ -10962,12 +10962,12 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "or",
                         localized_name: (0, s.default)("Oriya"),
-                        name: "à¬“à¬¡à¬¼à¬¿à¬†",
+                        name: "ଓଡ଼ିଆ",
                     },
                     {
                         code: "pa",
                         localized_name: (0, s.default)("Panjabi"),
-                        name: "à¨ªà©°à¨œà¨¾à¨¬à©€",
+                        name: "ਪੰਜਾਬੀ",
                     },
                     {
                         code: "pl",
@@ -10977,27 +10977,27 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "pt",
                         localized_name: (0, s.default)("Portuguese"),
-                        name: "PortuguÃªs",
+                        name: "Português",
                     },
                     {
                         code: "ro",
                         localized_name: (0, s.default)("Romanian"),
-                        name: "limba romÃ¢nÄƒ",
+                        name: "limba română",
                     },
                     {
                         code: "ru",
                         localized_name: (0, s.default)("Russian"),
-                        name: "Ð ÑƒÑÑÐºÐ¸Ð¹",
+                        name: "Русский",
                     },
                     {
                         code: "si",
                         localized_name: (0, s.default)("Sinhala"),
-                        name: "à·ƒà·’à¶‚à·„à¶½",
+                        name: "සිංහල",
                     },
                     {
                         code: "sk",
                         localized_name: (0, s.default)("Slovak"),
-                        name: "slovenÄina",
+                        name: "slovenčina",
                     },
                     {
                         code: "sl",
@@ -11012,17 +11012,17 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "ta",
                         localized_name: (0, s.default)("Tamil"),
-                        name: "à®¤à®®à®¿à®´à¯",
+                        name: "தமிழ்",
                     },
                     {
                         code: "te",
                         localized_name: (0, s.default)("Telugu"),
-                        name: "à°¤à±†à°²à±à°—à±",
+                        name: "తెలుగు",
                     },
                     {
                         code: "th",
                         localized_name: (0, s.default)("Thai"),
-                        name: "à¹„à¸—à¸¢",
+                        name: "ไทย",
                     },
                     {
                         code: "tl",
@@ -11032,27 +11032,27 @@ document.body.addEventListener("click", function (e) {
                     {
                         code: "tr",
                         localized_name: (0, s.default)("Turkish"),
-                        name: "TÃ¼rkÃ§e",
+                        name: "Türkçe",
                     },
                     {
                         code: "uk",
                         localized_name: (0, s.default)("Ukrainian"),
-                        name: "ÑƒÐºÑ€Ð°Ñ—Ð½ÑÑŒÐºÐ° Ð¼Ð¾Ð²Ð°",
+                        name: "українська мова",
                     },
                     {
                         code: "ur",
                         localized_name: (0, s.default)("Urdu"),
-                        name: "ïºïº­ïº©ï»­",
+                        name: "ﺍﺭﺩﻭ",
                     },
                     {
                         code: "vi",
                         localized_name: (0, s.default)("Vietnamese"),
-                        name: "Tiáº¿ng Viá»‡t",
+                        name: "Tiếng Việt",
                     },
                     {
                         code: "zh",
                         localized_name: (0, s.default)("Chinese"),
-                        name: "ä¸­æ–‡",
+                        name: "中文",
                     },
                 ];
             },
@@ -11527,7 +11527,7 @@ document.body.addEventListener("click", function (e) {
                                 renderRatingsLabel: function (e) {
                                     var t = e.appStarRating,
                                         i = e.appNumRatings;
-                                    return (0, m.default)("{{stars}} stars â€“ {{ratings}} ratings", {
+                                    return (0, m.default)("{{stars}} stars – {{ratings}} ratings", {
                                         stars: t + "/5.0",
                                         ratings: i,
                                     });
@@ -12307,13 +12307,13 @@ document.body.addEventListener("click", function (e) {
                 if (
                     (this.matching &&
                         e.push(
-                            (0, r.default)("matching â€˜{{{matching}}}â€™", {
+                            (0, r.default)("matching ‘{{{matching}}}’", {
                                 matching: this.matching,
                             })
                         ),
                     this.excluding &&
                         e.push(
-                            (0, r.default)("excluding â€˜{{{excluding}}}â€™", {
+                            (0, r.default)("excluding ‘{{{excluding}}}’", {
                                 excluding: this.excluding,
                             })
                         ),
@@ -12498,7 +12498,7 @@ document.body.addEventListener("click", function (e) {
                 var i = Math.abs(Math.round(10 * e) / 10),
                     n = e > 0 ? "N" : "S",
                     s = Math.abs(Math.round(10 * t) / 10);
-                return i + "Â°" + n + ", " + s + "Â°" + (t > 0 ? "E" : "W");
+                return i + "°" + n + ", " + s + "°" + (t > 0 ? "E" : "W");
             });
     },
     ,
@@ -14039,7 +14039,7 @@ document.body.addEventListener("click", function (e) {
                 ),
             },
             DUPLICATE_RETWEET: {
-                message: (0, r.default)("Whoops! You've already Retweeted thatâ€¦"),
+                message: (0, r.default)("Whoops! You've already Retweeted that…"),
             },
             USER_DOES_NOT_EXIST: {
                 message: (0, r.default)("That user does not exist"),
@@ -15222,7 +15222,7 @@ document.body.addEventListener("click", function (e) {
                 clearOnSelect: !0,
                 blurOnSelect: !0,
                 templateName: "user_selector",
-                placeholder: (0, r.default)("Enter Twitter usernameâ€¦"),
+                placeholder: (0, r.default)("Enter Twitter username…"),
                 selectButtonIconClass: "icon-plus",
                 selectButtonSelector: ".js-select-button",
                 inputSelector: ".js-username-input",
@@ -17745,7 +17745,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="js-btn-fav js-show-tip pull-left btn-fav margin-r--5" data-account-key="{{getKey}}"> <button class="btn-loader"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}"> </span> </button> <button class="btn-fav-fav-text Button--tertiary btn-on-dark"> <i class="icon icon-favorite icon-favorite-color"></i> <span class="label">{{_i}}Like{{/i}}</span> </button> <button class="btn-fav-faved-text Button--primary"> <span class="label">{{_i}}Liked{{/i}}</span> </button> <button class="btn-fav-unfav-text btn-on-dark"> <span class="label">{{_i}}Unlike{{/i}}</span> </button> <button class="btn-fav-protected-text btn-on-dark"> <i class="icon icon-protected"></i> <span class="label">{{_i}}Protected{{/i}}</span> </button> </div>');
+                '<div class="js-btn-fav js-show-tip pull-left btn-fav margin-r--5" data-account-key="{{getKey}}"> <button class="btn-loader"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}"> </span> </button> <button class="btn-fav-fav-text Button--tertiary btn-on-dark"> <i class="icon icon-favorite icon-favorite-color"></i> <span class="label">{{_i}}Like{{/i}}</span> </button> <button class="btn-fav-faved-text Button--primary"> <span class="label">{{_i}}Liked{{/i}}</span> </button> <button class="btn-fav-unfav-text btn-on-dark"> <span class="label">{{_i}}Unlike{{/i}}</span> </button> <button class="btn-fav-protected-text btn-on-dark"> <i class="icon icon-protected"></i> <span class="label">{{_i}}Protected{{/i}}</span> </button> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -17887,7 +17887,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="width--490 max-height--400 padding-a--10 br--6 bg-color-twitter-lightest-gray flex flex-column"> <input type="text" class="js-input js-submittable-input js-escapable-input height--36 br--6 flex-shrink--0 light-on-dark" placeholder="{{_i}}Type a commandâ€¦{{/i}}"> <div class="js-command-list full-width scroll-v margin-t--10 flex-auto"></div> </div>');
+                '<div class="width--490 max-height--400 padding-a--10 br--6 bg-color-twitter-lightest-gray flex flex-column"> <input type="text" class="js-input js-submittable-input js-escapable-input height--36 br--6 flex-shrink--0 light-on-dark" placeholder="{{_i}}Type a command…{{/i}}"> <div class="js-command-list full-width scroll-v margin-t--10 flex-auto"></div> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18077,7 +18077,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div> {{$content}} <div class="margin-h--15 margin-b--20"> <span class="block margin-bl">{{_i}}Add this Tweet to your website by copying the code below. If your CMS supports it, you can just paste in the link.{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/docs/embedded-tweets">{{_i}}Learn more{{/i}}</a> {{_i}}about embedded Tweets.{{/i}}</span> <textarea class="js-embed-textarea block margin-bl" rows="2" readonly>{{html}}</textarea> {{#isReply}} <label class="checkbox is-actionable block">{{_i}}Include parent Tweet{{/i}} <input type="checkbox" {{#includeParentTweet}}checked{{/includeParentTweet}} class="js-embed-include-parent"> </label> {{/isReply}} <p class="color-twitter-darker-gray">{{_i}}By embedding Twitter content in your website or app, you are agreeing to the{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/overview/terms/agreement">{{_i}}Developer Agreement{{/i}}</a> {{_i}}and{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/overview/terms/policy">{{_i}}Developer Policy{{/i}}</a>.</p> {{#hasMedia}} <label class="checkbox is-actionable block">{{_i}}Include media{{/i}} <input type="checkbox" {{#includeMedia}}checked{{/includeMedia}} class="js-embed-include-media"> </label> {{/hasMedia}} </div> <b class="block margin-ll color-twitter-darker-gray margin-h--15">{{_i}}Preview{{/i}}</b> <div class="js-embed-loading-container embed-loading-container margin-h--15"> <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" class="embed-loading" alt="{{_i}}Loadingâ€¦{{/i}}" /> </div> <div class="js-embed-iframe-container embed-iframe-container margin-h--7"> <iframe class="js-embed-iframe embed-iframe"> </iframe> </div> {{/content}} </div>');
+                '<div> {{$content}} <div class="margin-h--15 margin-b--20"> <span class="block margin-bl">{{_i}}Add this Tweet to your website by copying the code below. If your CMS supports it, you can just paste in the link.{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/docs/embedded-tweets">{{_i}}Learn more{{/i}}</a> {{_i}}about embedded Tweets.{{/i}}</span> <textarea class="js-embed-textarea block margin-bl" rows="2" readonly>{{html}}</textarea> {{#isReply}} <label class="checkbox is-actionable block">{{_i}}Include parent Tweet{{/i}} <input type="checkbox" {{#includeParentTweet}}checked{{/includeParentTweet}} class="js-embed-include-parent"> </label> {{/isReply}} <p class="color-twitter-darker-gray">{{_i}}By embedding Twitter content in your website or app, you are agreeing to the{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/overview/terms/agreement">{{_i}}Developer Agreement{{/i}}</a> {{_i}}and{{/i}} <a class="url" target="_blank" href="https://dev.twitter.com/overview/terms/policy">{{_i}}Developer Policy{{/i}}</a>.</p> {{#hasMedia}} <label class="checkbox is-actionable block">{{_i}}Include media{{/i}} <input type="checkbox" {{#includeMedia}}checked{{/includeMedia}} class="js-embed-include-media"> </label> {{/hasMedia}} </div> <b class="block margin-ll color-twitter-darker-gray margin-h--15">{{_i}}Preview{{/i}}</b> <div class="js-embed-loading-container embed-loading-container margin-h--15"> <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" class="embed-loading" alt="{{_i}}Loading…{{/i}}" /> </div> <div class="js-embed-iframe-container embed-iframe-container margin-h--7"> <iframe class="js-embed-iframe embed-iframe"> </iframe> </div> {{/content}} </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18095,7 +18095,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="js-action-follow btn-relation-group"> <div class="js-follow-button pull-left {{^isSingleAccount}}js-show-tip{{/isSingleAccount}} follow-btn margin-r--4{{^showAccountMenu}} Button--tertiary{{/showAccountMenu}} is-disabled" {{^isSingleAccount}}title="{{_i}}From {{#account}}@{{getUsername}}{{/account}}{{/i}}"{{/isSingleAccount}}> <button class="btn-loader"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}"> </span> </button> <button class="action-text follow-text btn-on-dark"> <i class="Icon icon-follow"></i> <span class="label">{{_i}}Follow{{/i}}</span> </button> <button class="action-text Button--primary following-text"> {{_i}}Following{{/i}} </button> <button class="js-action-unfollow action-text unfollow-text"> {{_i}}Unfollow{{/i}} </button> <button class="action-text block-text btn-on-dark"> {{_i}}Blocked{{/i}} </button> <button class="js-action-unblock action-text unblock-text action-text btn-on-dark"> {{_i}}Unblock{{/i}} </button> <button class="pending-text action-text btn-on-dark"> {{_i}}Pending{{/i}} </button> <button class="js-action-unfollow action-text cancel-req-text btn-on-dark"> {{_i}}Cancel{{/i}} </button> <button class="js-action-profile action-text thats-you-text btn-on-dark"> {{_i}}Edit profile{{/i}} </button> </div> {{#showAccountMenu}} {{> user_actions_btn_inv}} {{/showAccountMenu}} </div>');
+                '<div class="js-action-follow btn-relation-group"> <div class="js-follow-button pull-left {{^isSingleAccount}}js-show-tip{{/isSingleAccount}} follow-btn margin-r--4{{^showAccountMenu}} Button--tertiary{{/showAccountMenu}} is-disabled" {{^isSingleAccount}}title="{{_i}}From {{#account}}@{{getUsername}}{{/account}}{{/i}}"{{/isSingleAccount}}> <button class="btn-loader"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}"> </span> </button> <button class="action-text follow-text btn-on-dark"> <i class="Icon icon-follow"></i> <span class="label">{{_i}}Follow{{/i}}</span> </button> <button class="action-text Button--primary following-text"> {{_i}}Following{{/i}} </button> <button class="js-action-unfollow action-text unfollow-text"> {{_i}}Unfollow{{/i}} </button> <button class="action-text block-text btn-on-dark"> {{_i}}Blocked{{/i}} </button> <button class="js-action-unblock action-text unblock-text action-text btn-on-dark"> {{_i}}Unblock{{/i}} </button> <button class="pending-text action-text btn-on-dark"> {{_i}}Pending{{/i}} </button> <button class="js-action-unfollow action-text cancel-req-text btn-on-dark"> {{_i}}Cancel{{/i}} </button> <button class="js-action-profile action-text thats-you-text btn-on-dark"> {{_i}}Edit profile{{/i}} </button> </div> {{#showAccountMenu}} {{> user_actions_btn_inv}} {{/showAccountMenu}} </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18147,7 +18147,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div> {{$content}} <dl class="keyboard-shortcut-list mdl-column"> <dt class="keyboard-shortcut-title"><b>Actions</b></dt> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">R</kbd>  Reply</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">T</kbd>  Retweet</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">F</kbd> {{_i}}Like{{/i}} </dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">N</kbd>  New Tweet</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">D</kbd>  Direct Message</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">P</kbd>  View user profile</dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">{{#isMac}}Return{{/isMac}}{{^isMac}}Enter{{/isMac}}</kbd> View Tweet details </dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">Backspace</kbd> Close Tweet details </dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">{{#isMac}}Cmd &#8984;{{/isMac}}{{^isMac}}Ctrl{{/isMac}}</kbd> + <kbd class="text-like-keyboard-key">{{#isMac}}Return{{/isMac}}{{^isMac}}Enter{{/isMac}}</kbd> Send Tweet </dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">A</kbd>  Add column</dd> {{#withCommandPalette}} <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">;</kbd> {{_i}}Command palette â€” <b>NEW!</b>{{/i}} <img class="emoji" draggable="false" alt="âœ¨" src="https://abs.twimg.com/emoji/v2/72x72/2728.png"> </dd> {{/withCommandPalette}} </dl> <dl class="keyboard-shortcut-list mdl-column"> <dt class="keyboard-shortcut-title"><b>Navigation</b></dt> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">?</kbd>  This menu</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8594;</kbd>  Right</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8592;</kbd>  Left</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8595;</kbd>  Down</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8593;</kbd>  Up</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">1</kbd> â€¦ <kbd class="text-like-keyboard-key">9</kbd>  Column 1ï¼9</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">0</kbd>  Final column</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">X</kbd>  Expand/Collapse navigation</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">S</kbd>  Search</dd> </dl> {{/content}} </div>');
+                '<div> {{$content}} <dl class="keyboard-shortcut-list mdl-column"> <dt class="keyboard-shortcut-title"><b>Actions</b></dt> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">R</kbd>  Reply</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">T</kbd>  Retweet</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">F</kbd> {{_i}}Like{{/i}} </dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">N</kbd>  New Tweet</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">D</kbd>  Direct Message</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">P</kbd>  View user profile</dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">{{#isMac}}Return{{/isMac}}{{^isMac}}Enter{{/isMac}}</kbd> View Tweet details </dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">Backspace</kbd> Close Tweet details </dd> <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">{{#isMac}}Cmd &#8984;{{/isMac}}{{^isMac}}Ctrl{{/isMac}}</kbd> + <kbd class="text-like-keyboard-key">{{#isMac}}Return{{/isMac}}{{^isMac}}Enter{{/isMac}}</kbd> Send Tweet </dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">A</kbd>  Add column</dd> {{#withCommandPalette}} <dd class="keyboard-shortcut-definition"> <kbd class="text-like-keyboard-key">;</kbd> {{_i}}Command palette — <b>NEW!</b>{{/i}} <img class="emoji" draggable="false" alt="✨" src="https://abs.twimg.com/emoji/v2/72x72/2728.png"> </dd> {{/withCommandPalette}} </dl> <dl class="keyboard-shortcut-list mdl-column"> <dt class="keyboard-shortcut-title"><b>Navigation</b></dt> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">?</kbd>  This menu</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8594;</kbd>  Right</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8592;</kbd>  Left</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8595;</kbd>  Down</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">&#8593;</kbd>  Up</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">1</kbd> … <kbd class="text-like-keyboard-key">9</kbd>  Column 1－9</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">0</kbd>  Final column</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">X</kbd>  Expand/Collapse navigation</dd> <dd class="keyboard-shortcut-definition"><kbd class="text-like-keyboard-key">S</kbd>  Search</dd> </dl> {{/content}} </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18264,19 +18264,19 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<li class="list-listmember cf"> <img src="{{profileImageURL}}" alt="@{{username}}" class="avatar"> <button class="js-add-remove btn btn-on-dark btn-round Button--tertiary"> <div class="working action-btn"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}"> </span> </div> <div class="member action-btn"><i class="icon icon-trash"></i></div> <div class="checked action-btn"><i class="icon icon-check icon-small"></i></div> <div class="nonmember action-btn"><i class="icon icon-plus icon-small"></i></div> </button> <div class="content "> <strong class="fullname txt-ellipsis inline-block">{{fullname}}</strong> <span class="username">@{{username}} {{#isProtected}}<i class="icon icon-protected icon-small"></i>{{/isProtected}}{{#isVerified}}<i title="{{_i}}Verified account{{/i}}" class="sprite sprite-verified-mini js-show-tip"></i>{{/isVerified}}</span> <p class="bio">{{description}}</p> </div> </li>');
+                '<li class="list-listmember cf"> <img src="{{profileImageURL}}" alt="@{{username}}" class="avatar"> <button class="js-add-remove btn btn-on-dark btn-round Button--tertiary"> <div class="working action-btn"> <span> <img src="{{#asset}}/global/backgrounds/spinner_small_trans.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}"> </span> </div> <div class="member action-btn"><i class="icon icon-trash"></i></div> <div class="checked action-btn"><i class="icon icon-check icon-small"></i></div> <div class="nonmember action-btn"><i class="icon icon-plus icon-small"></i></div> </button> <div class="content "> <strong class="fullname txt-ellipsis inline-block">{{fullname}}</strong> <span class="username">@{{username}} {{#isProtected}}<i class="icon icon-protected icon-small"></i>{{/isProtected}}{{#isVerified}}<i title="{{_i}}Verified account{{/i}}" class="sprite sprite-verified-mini js-show-tip"></i>{{/isVerified}}</span> <p class="bio">{{description}}</p> </div> </li>');
     },
     function (e, t, i) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="lst-group"> <div class="margin-a--16"> <p class="padding-b--8 color-twitter-dark-gray">{{_i}}These are the accounts in {{/i}}{{{name}}}{{_i}}. You can copy them to share.{{/i}}</p> <textarea class="height--415 js-copy-users-input" readonly>{{members}}</textarea> <div> <button class="js-dismiss-top-modal btn margin-t--10 pull-left btn-on-dark"> {{_i}}â† Back{{/i}} </button> {{#showCopyButton}} <div class="pull-right"> <button class="js-copy-members Button--primary margin-t--10"> {{_i}}Copy List{{/i}} </button> </div> {{/showCopyButton}} </div> </div> </div>');
+                '<div class="lst-group"> <div class="margin-a--16"> <p class="padding-b--8 color-twitter-dark-gray">{{_i}}These are the accounts in {{/i}}{{{name}}}{{_i}}. You can copy them to share.{{/i}}</p> <textarea class="height--415 js-copy-users-input" readonly>{{members}}</textarea> <div> <button class="js-dismiss-top-modal btn margin-t--10 pull-left btn-on-dark"> {{_i}}← Back{{/i}} </button> {{#showCopyButton}} <div class="pull-right"> <button class="js-copy-members Button--primary margin-t--10"> {{_i}}Copy List{{/i}} </button> </div> {{/showCopyButton}} </div> </div> </div>');
     },
     function (e, t, i) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="lst-group"> <div class="margin-a--16 color-twitter-dark-gray"> <p class="padding-b--8">{{_i}}Enter the @usernames of the people you would like to add to this List.{{/i}}</p> <p class="padding-b--16 txt-size-variable--12 pull-left width-p--90">{{_i}}You can add up to 100 members to a List at a time.{{/i}}</p> <i class="js-show-tip icon icon-info pull-right" data-title="{{_i}}You can add the @usernames one per line, or they can be separated by spaces, commas or tabs.{{/i}}"/> <textarea class="height--415 js-multiple-users-input placeholder-text" autofocus placeholder="{{placeholderText}}"></textarea> <div> <button class="js-dismiss-top-modal btn margin-t--10 pull-left btn-on-dark"> {{_i}}â† Back{{/i}} </button> <div class="js-add-users-to-list-btn pull-right"> {{> lists/add_users_to_list_button}} </div> </div> </div> </div>');
+                '<div class="lst-group"> <div class="margin-a--16 color-twitter-dark-gray"> <p class="padding-b--8">{{_i}}Enter the @usernames of the people you would like to add to this List.{{/i}}</p> <p class="padding-b--16 txt-size-variable--12 pull-left width-p--90">{{_i}}You can add up to 100 members to a List at a time.{{/i}}</p> <i class="js-show-tip icon icon-info pull-right" data-title="{{_i}}You can add the @usernames one per line, or they can be separated by spaces, commas or tabs.{{/i}}"/> <textarea class="height--415 js-multiple-users-input placeholder-text" autofocus placeholder="{{placeholderText}}"></textarea> <div> <button class="js-dismiss-top-modal btn margin-t--10 pull-left btn-on-dark"> {{_i}}← Back{{/i}} </button> <div class="js-add-users-to-list-btn pull-right"> {{> lists/add_users_to_list_button}} </div> </div> </div> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18376,13 +18376,13 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<ul> {{#chirp}} {{#user}}{{^isProtected}} <li class="is-selectable"><a href="#" data-action="embed">{{_i}}Embed this Tweet{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="reference-to">{{_i}}Copy link to this Tweet{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="message-to">{{_i}}Share via Direct Message{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="email">{{_i}}Share via Email{{/i}}</a></li> <li class="drp-h-divider"></li> {{/isProtected}}{{/user}} {{/chirp}} {{#user}} <li class="is-selectable"><a href="#" data-action="mention" class="txt-ellipsis">{{_i}}Tweet to @{{screenName}}{{/i}}</a></li> {{> menus/follow_menuitem }} {{#showFavorite}} <li class="is-selectable"> <a href="#" data-action="favoriteOrUnfavorite"> {{_i}}Like from accountsâ€¦{{/i}} </a> </li> {{/showFavorite}} <li class="is-selectable"><a href="#" data-action="message">{{_i}}Send a Direct Message{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="lists">{{_i}}Add or remove from Listsâ€¦{{/i}}</a></li> {{#chirp}}{{#user}}{{^isProtected}} <li class="feature-bookmark is-selectable"><a href="#" data-action="bookmark" data-tweet-id="{{chirp.getTrueID}}" class="tweet-bookmark-menu-option">{{_i}}Bookmark tweet{{/i}}</a></li> {{/isProtected}}{{/user}}{{/chirp}} {{#chirp}}<li class="is-selectable"><a href="#" data-action="search-for-quoted">{{_i}}See who quoted this Tweet{{/i}}</a></li>{{/chirp}} {{/user}} {{#user}} {{^isMe}} <li class="drp-h-divider"></li> {{#chirp}} {{#hasMedia}} <li class="is-selectable"> <a class="js-flag-media-link {{#isFlagged}}is-hidden{{/isFlagged}}" href="#" data-action="flag-media">{{_i}}Flag media{{/i}}</a> <a class="js-flag-more-info-link {{^isFlagged}}is-hidden{{/isFlagged}}" href="https://support.twitter.com/articles/20069937" data-action target="_blank" rel="url">{{_i}}Flagged (learn more){{/i}}</a> </li> {{/hasMedia}} {{/chirp}} {{^isMuted}} <li class="is-selectable"><a href="#" data-action="mute" class="txt-ellipsis">{{_i}}Mute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#isMuted}} <li class="is-selectable"><a href="#" data-action="unmute" class="txt-ellipsis">{{_i}}Unmute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#chirp}} {{#isTweetDetailAction}} {{^isMutedConversation}} <li class="is-selectable"><a href="#" data-action="muteConversation" class="txt-ellipsis">{{_i}}Mute this conversation{{/i}}</a></li> {{/isMutedConversation}} {{#isMutedConversation}} <li class="is-selectable"><a href="#" data-action="unmuteConversation" class="txt-ellipsis">{{_i}}Unmute this conversation{{/i}}</a></li> {{/isMutedConversation}} {{/isTweetDetailAction}} {{/chirp}} <li class="is-selectable"><a href="#" data-action="block" class="txt-ellipsis">{{_i}}Block @{{screenName}}{{/i}}</a></li> {{#chirp}} <li class="is-selectable"><a href="#" data-action="report-tweet" class="txt-ellipsis">{{_i}}Report Tweet{{/i}}</a></li> {{/chirp}} {{^chirp}} <li class="is-selectable"><a href="#" class="txt-ellipsis" data-action="report-spam">{{_i}}Report @{{screenName}}{{/i}}</a></li> {{/chirp}} {{/isMe}} {{/user}} {{#chirp}} {{#isTranslatable}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="translate">{{_i}}Translate this Tweet{{/i}}</a></li> {{/isTranslatable}} {{#isRetweeted}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="undo-retweet">{{_i}}Undo Retweet{{/i}}</a></li> {{/isRetweeted}} {{#isOwnChirp}} {{^isRetweeted}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="destroy">{{_i}}Delete{{/i}}</a></li> {{/isRetweeted}} {{/isOwnChirp}} {{/chirp}} </ul>');
+                '<ul> {{#chirp}} {{#user}}{{^isProtected}} <li class="is-selectable"><a href="#" data-action="embed">{{_i}}Embed this Tweet{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="reference-to">{{_i}}Copy link to this Tweet{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="message-to">{{_i}}Share via Direct Message{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="email">{{_i}}Share via Email{{/i}}</a></li> <li class="drp-h-divider"></li> {{/isProtected}}{{/user}} {{/chirp}} {{#user}} <li class="is-selectable"><a href="#" data-action="mention" class="txt-ellipsis">{{_i}}Tweet to @{{screenName}}{{/i}}</a></li> {{> menus/follow_menuitem }} {{#showFavorite}} <li class="is-selectable"> <a href="#" data-action="favoriteOrUnfavorite"> {{_i}}Like from accounts…{{/i}} </a> </li> {{/showFavorite}} <li class="is-selectable"><a href="#" data-action="message">{{_i}}Send a Direct Message{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="lists">{{_i}}Add or remove from Lists…{{/i}}</a></li> {{#chirp}}{{#user}}{{^isProtected}} <li class="feature-bookmark is-selectable"><a href="#" data-action="bookmark" data-tweet-id="{{chirp.getTrueID}}" class="tweet-bookmark-menu-option">{{_i}}Bookmark tweet{{/i}}</a></li> {{/isProtected}}{{/user}}{{/chirp}} {{#chirp}}<li class="is-selectable"><a href="#" data-action="search-for-quoted">{{_i}}See who quoted this Tweet{{/i}}</a></li>{{/chirp}} {{/user}} {{#user}} {{^isMe}} <li class="drp-h-divider"></li> {{#chirp}} {{#hasMedia}} <li class="is-selectable"> <a class="js-flag-media-link {{#isFlagged}}is-hidden{{/isFlagged}}" href="#" data-action="flag-media">{{_i}}Flag media{{/i}}</a> <a class="js-flag-more-info-link {{^isFlagged}}is-hidden{{/isFlagged}}" href="https://support.twitter.com/articles/20069937" data-action target="_blank" rel="url">{{_i}}Flagged (learn more){{/i}}</a> </li> {{/hasMedia}} {{/chirp}} {{^isMuted}} <li class="is-selectable"><a href="#" data-action="mute" class="txt-ellipsis">{{_i}}Mute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#isMuted}} <li class="is-selectable"><a href="#" data-action="unmute" class="txt-ellipsis">{{_i}}Unmute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#chirp}} {{#isTweetDetailAction}} {{^isMutedConversation}} <li class="is-selectable"><a href="#" data-action="muteConversation" class="txt-ellipsis">{{_i}}Mute this conversation{{/i}}</a></li> {{/isMutedConversation}} {{#isMutedConversation}} <li class="is-selectable"><a href="#" data-action="unmuteConversation" class="txt-ellipsis">{{_i}}Unmute this conversation{{/i}}</a></li> {{/isMutedConversation}} {{/isTweetDetailAction}} {{/chirp}} <li class="is-selectable"><a href="#" data-action="block" class="txt-ellipsis">{{_i}}Block @{{screenName}}{{/i}}</a></li> {{#chirp}} <li class="is-selectable"><a href="#" data-action="report-tweet" class="txt-ellipsis">{{_i}}Report Tweet{{/i}}</a></li> {{/chirp}} {{^chirp}} <li class="is-selectable"><a href="#" class="txt-ellipsis" data-action="report-spam">{{_i}}Report @{{screenName}}{{/i}}</a></li> {{/chirp}} {{/isMe}} {{/user}} {{#chirp}} {{#isTranslatable}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="translate">{{_i}}Translate this Tweet{{/i}}</a></li> {{/isTranslatable}} {{#isRetweeted}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="undo-retweet">{{_i}}Undo Retweet{{/i}}</a></li> {{/isRetweeted}} {{#isOwnChirp}} {{^isRetweeted}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="destroy">{{_i}}Delete{{/i}}</a></li> {{/isRetweeted}} {{/isOwnChirp}} {{/chirp}} </ul>');
     },
     function (e, t, i) {
         "use strict";
         i.r(t),
             (t.default =
-                '<ul> {{#user}} {{> menus/follow_menuitem }} <li class="is-selectable"><a href="#" data-action="lists">{{_i}}Add or remove from Listsâ€¦{{/i}}</a></li> {{^isMe}} <li class="drp-h-divider"></li> {{^isMuted}} <li class="is-selectable"><a href="#" data-action="mute">{{_i}}Mute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#isMuted}} <li class="is-selectable"><a href="#" data-action="unmute">{{_i}}Unmute @{{screenName}}{{/i}}</a></li> {{/isMuted}} <li class="is-selectable"><a href="#" data-action="block">{{_i}}Block @{{screenName}}{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="report-tweet">{{_i}}Flag message{{/i}}</a></li> {{/isMe}} {{/user}} {{#chirp}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="destroy">{{_i}}Delete for you{{/i}}</a></li> {{/chirp}} </ul>');
+                '<ul> {{#user}} {{> menus/follow_menuitem }} <li class="is-selectable"><a href="#" data-action="lists">{{_i}}Add or remove from Lists…{{/i}}</a></li> {{^isMe}} <li class="drp-h-divider"></li> {{^isMuted}} <li class="is-selectable"><a href="#" data-action="mute">{{_i}}Mute @{{screenName}}{{/i}}</a></li> {{/isMuted}} {{#isMuted}} <li class="is-selectable"><a href="#" data-action="unmute">{{_i}}Unmute @{{screenName}}{{/i}}</a></li> {{/isMuted}} <li class="is-selectable"><a href="#" data-action="block">{{_i}}Block @{{screenName}}{{/i}}</a></li> <li class="is-selectable"><a href="#" data-action="report-tweet">{{_i}}Flag message{{/i}}</a></li> {{/isMe}} {{/user}} {{#chirp}} <li class="drp-h-divider"></li> <li class="is-selectable"><a href="#" data-action="destroy">{{_i}}Delete for you{{/i}}</a></li> {{/chirp}} </ul>');
     },
     function (e, t, i) {
         "use strict";
@@ -18434,7 +18434,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '{{#isSingleAccount}} {{^isMe}} {{#following}} <li class="is-selectable"><a href="#" data-action="unfollow" class="txt-ellipsis">{{_i}}Unfollow @{{screenName}}{{/i}}</a></li> {{/following}} {{^following}} <li class="is-selectable"><a href="#" data-action="follow" class="txt-ellipsis">{{_i}}Follow @{{screenName}}{{/i}}</a></li> {{/following}} {{/isMe}} {{/isSingleAccount}} {{^isSingleAccount}} <li class="is-selectable"><a href="#" data-action="followOrUnfollow">{{_i}}Follow from accountsâ€¦{{/i}}</a></li> {{/isSingleAccount}}');
+                '{{#isSingleAccount}} {{^isMe}} {{#following}} <li class="is-selectable"><a href="#" data-action="unfollow" class="txt-ellipsis">{{_i}}Unfollow @{{screenName}}{{/i}}</a></li> {{/following}} {{^following}} <li class="is-selectable"><a href="#" data-action="follow" class="txt-ellipsis">{{_i}}Follow @{{screenName}}{{/i}}</a></li> {{/following}} {{/isMe}} {{/isSingleAccount}} {{^isSingleAccount}} <li class="is-selectable"><a href="#" data-action="followOrUnfollow">{{_i}}Follow from accounts…{{/i}}</a></li> {{/isSingleAccount}}');
     },
     function (e, t, i) {
         "use strict";
@@ -18500,7 +18500,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="js-modal-panel mdl s-tall-fixed {{$modal_class}}{{/modal_class}} {{#loading}}is-loading{{/loading}}"> {{#loading}} <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}" /> {{/loading}} {{^loading}} {{> modal_header}} <div class="mdl-inner"> <div class="mdl-content js-mdl-content {{^no_horiz_flow_container}}horizontal-flow-container{{/no_horiz_flow_container}}"> {{$content}}default content{{/content}} </div> <footer class="mdl-buttonbar"> {{$footer_content}}{{/footer_content}} </footer> </div> {{/loading}} </div>');
+                '<div class="js-modal-panel mdl s-tall-fixed {{$modal_class}}{{/modal_class}} {{#loading}}is-loading{{/loading}}"> {{#loading}} <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}" /> {{/loading}} {{^loading}} {{> modal_header}} <div class="mdl-inner"> <div class="mdl-content js-mdl-content {{^no_horiz_flow_container}}horizontal-flow-container{{/no_horiz_flow_container}}"> {{$content}}default content{{/content}} </div> <footer class="mdl-buttonbar"> {{$footer_content}}{{/footer_content}} </footer> </div> {{/loading}} </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -18702,7 +18702,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '{{#requireConsent}} <div data-testid="gdprConsentMessage" class="border-a--2 br--4 border-color-twitter-blue color-twitter-deep-black padding-a--15 txt-size--12"> <h2 class="color-twitter-blue txt-size--14 txt-bold">{{_i}}Updates to the Twitter Terms of Service and Privacy Policy{{/i}}</h2> <p class="nbfc txt-size--13 padding-tm"> {{_i}}Twitter is updating its{{/i}} <a href="https://twitter.com/tos#new" target="_blank"> {{_i}}Terms{{/i}} </a> {{_i}}and{{/i}} <a href="https://twitter.com/privacy" target="_blank">{{_i}}Privacy Policy{{/i}}</a>. {{_i}}To continue contributing to this team account in TweetDeck, you or the team accountâ€™s owner need to visit Twitterâ€™s website and agree to the updated Terms and Privacy Policy.{{/i}} </p> <p class="nbfc txt-size--13 padding-tm"> {{_i}}For more information, visit the{{/i}} <a href="https://help.twitter.com/rules-and-policies/update-privacy-policy" target="_blank">{{_i}}Help Center{{/i}}</a>. </p> </div> {{/requireConsent}} {{#withManageTeam}} <div class="js-manage-team-disabled txt-size-variable--16 color-twitter-darker-gray margin-vm cf"> <div class="obj-left"> <i class="icon icon-small icon-user-team-mgr pull-right"></i> </div> <div class="nbfc"> <p class="nbfc txt-size--13 padding-txs">{{_i}}Team @{{screenName}}{{/i}}</p> <p class="nbfc txt-size--13 padding-ts"> {{_i}}You\'re on the team! Only admins of this account can manage the team.{{/i}} <a href="https://support.twitter.com/articles/20171753-using-team-accounts-on-tweetdeck" target="_blank" rel="url">{{_i}}Learn more{{/i}}</a>. </p> </div> <div class="margin-l--23 margin-t--5"> {{>settings/account_settings_remove_account}} </div> </div> <div class="js-manage-team link-complex txt-size-variable--16 margin-vm cf is-hidden"> <div class="obj-left"> <i class="icon icon-small icon-user-team-mgr pull-right"></i> </div> <div class="nbfc"> <p class="nbfc txt-size--13 padding-txs">{{_i}}Team @{{screenName}}{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts"> {{_i}}Invite colleagues to use Twitter as @{{screenName}} without sharing the password with them.{{/i}} </p> </div> <div class="margin-l--23 margin-t--5"> <button href="#" class="btn btn-primary js-account-action btn-on-dark txt-size--12" data-action="manageContributors" data-account-key="{{accountKey}}">{{_i}}Manage team{{/i}}</button> {{>settings/account_settings_remove_account}} </div> </div> {{/withManageTeam}} <a class="js-account-action link-complex txt-size-variable--16 margin-vm cf" href="#" data-action="setAccountSafeguard" data-account-key="{{accountKey}}"> <div class="obj-left"> <i class="icon icon-small icon-toggle-{{#isSafeguarded}}on{{/isSafeguarded}}{{^isSafeguarded}}off{{/isSafeguarded}} pull-right color-twitter-blue js-account-safeguard-switch" id="account-safeguard-{{accountKey}}"></i> </div> <div class="nbfc"> <p class="nbfc link-complex-target txt-size--13 padding-txs link-complex-target">{{_i}}Confirmation step{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}Add a confirmation step before Tweeting as{{/i}} @{{screenName}}</p> </div> </a> {{#isDefault}} <div class="txt-size-variable--16 margin-vm cf"> <div class="obj-left"> <i class="icon icon-small icon-toggle-on pull-right color-twitter-blue"></i> </div> <div class="nbfc padding-t--4"> <p class="nbfc txt-size--13">{{_i}}Default account{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}@{{screenName}} is your default account for new Tweets and searches{{/i}}</p> </div> </div> {{/isDefault}} {{^isDefault}} <a class="js-account-action link-complex txt-size-variable--16 margin-vm cf" href="#" data-action="setDefault" data-account-key="{{accountKey}}"> <div class="obj-left"> <i class="icon icon-small icon-toggle-{{#isDefault}}on{{/isDefault}}{{^isDefault}}off{{/isDefault}} pull-right color-twitter-blue"></i> </div> <div class="nbfc padding-t--4"> <p class="nbfc link-complex-target txt-size--13 link-complex-target">{{_i}}Default account{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}Set @{{screenName}} as your default account for new Tweets and searches{{/i}}</p> </div> </a> {{/isDefault}}');
+                '{{#requireConsent}} <div data-testid="gdprConsentMessage" class="border-a--2 br--4 border-color-twitter-blue color-twitter-deep-black padding-a--15 txt-size--12"> <h2 class="color-twitter-blue txt-size--14 txt-bold">{{_i}}Updates to the Twitter Terms of Service and Privacy Policy{{/i}}</h2> <p class="nbfc txt-size--13 padding-tm"> {{_i}}Twitter is updating its{{/i}} <a href="https://twitter.com/tos#new" target="_blank"> {{_i}}Terms{{/i}} </a> {{_i}}and{{/i}} <a href="https://twitter.com/privacy" target="_blank">{{_i}}Privacy Policy{{/i}}</a>. {{_i}}To continue contributing to this team account in TweetDeck, you or the team account’s owner need to visit Twitter’s website and agree to the updated Terms and Privacy Policy.{{/i}} </p> <p class="nbfc txt-size--13 padding-tm"> {{_i}}For more information, visit the{{/i}} <a href="https://help.twitter.com/rules-and-policies/update-privacy-policy" target="_blank">{{_i}}Help Center{{/i}}</a>. </p> </div> {{/requireConsent}} {{#withManageTeam}} <div class="js-manage-team-disabled txt-size-variable--16 color-twitter-darker-gray margin-vm cf"> <div class="obj-left"> <i class="icon icon-small icon-user-team-mgr pull-right"></i> </div> <div class="nbfc"> <p class="nbfc txt-size--13 padding-txs">{{_i}}Team @{{screenName}}{{/i}}</p> <p class="nbfc txt-size--13 padding-ts"> {{_i}}You\'re on the team! Only admins of this account can manage the team.{{/i}} <a href="https://support.twitter.com/articles/20171753-using-team-accounts-on-tweetdeck" target="_blank" rel="url">{{_i}}Learn more{{/i}}</a>. </p> </div> <div class="margin-l--23 margin-t--5"> {{>settings/account_settings_remove_account}} </div> </div> <div class="js-manage-team link-complex txt-size-variable--16 margin-vm cf is-hidden"> <div class="obj-left"> <i class="icon icon-small icon-user-team-mgr pull-right"></i> </div> <div class="nbfc"> <p class="nbfc txt-size--13 padding-txs">{{_i}}Team @{{screenName}}{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts"> {{_i}}Invite colleagues to use Twitter as @{{screenName}} without sharing the password with them.{{/i}} </p> </div> <div class="margin-l--23 margin-t--5"> <button href="#" class="btn btn-primary js-account-action btn-on-dark txt-size--12" data-action="manageContributors" data-account-key="{{accountKey}}">{{_i}}Manage team{{/i}}</button> {{>settings/account_settings_remove_account}} </div> </div> {{/withManageTeam}} <a class="js-account-action link-complex txt-size-variable--16 margin-vm cf" href="#" data-action="setAccountSafeguard" data-account-key="{{accountKey}}"> <div class="obj-left"> <i class="icon icon-small icon-toggle-{{#isSafeguarded}}on{{/isSafeguarded}}{{^isSafeguarded}}off{{/isSafeguarded}} pull-right color-twitter-blue js-account-safeguard-switch" id="account-safeguard-{{accountKey}}"></i> </div> <div class="nbfc"> <p class="nbfc link-complex-target txt-size--13 padding-txs link-complex-target">{{_i}}Confirmation step{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}Add a confirmation step before Tweeting as{{/i}} @{{screenName}}</p> </div> </a> {{#isDefault}} <div class="txt-size-variable--16 margin-vm cf"> <div class="obj-left"> <i class="icon icon-small icon-toggle-on pull-right color-twitter-blue"></i> </div> <div class="nbfc padding-t--4"> <p class="nbfc txt-size--13">{{_i}}Default account{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}@{{screenName}} is your default account for new Tweets and searches{{/i}}</p> </div> </div> {{/isDefault}} {{^isDefault}} <a class="js-account-action link-complex txt-size-variable--16 margin-vm cf" href="#" data-action="setDefault" data-account-key="{{accountKey}}"> <div class="obj-left"> <i class="icon icon-small icon-toggle-{{#isDefault}}on{{/isDefault}}{{^isDefault}}off{{/isDefault}} pull-right color-twitter-blue"></i> </div> <div class="nbfc padding-t--4"> <p class="nbfc link-complex-target txt-size--13 link-complex-target">{{_i}}Default account{{/i}}</p> <p class="nbfc color-twitter-darker-gray txt-size--13 padding-ts">{{_i}}Set @{{screenName}} as your default account for new Tweets and searches{{/i}}</p> </div> </a> {{/isDefault}}');
     },
     function (e, t, i) {
         "use strict";
@@ -18802,7 +18802,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="{{spinnerClasses}}"> <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}"/> </div>');
+                '<div class="{{spinnerClasses}}"> <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}"/> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -19242,7 +19242,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div data-testid="gdprConsentModal" class="txt-center padding-v--30 padding-h--50 width--523"> <i class="padding-v--30 icon icon-twitter-bird color-twitter-blue txt-size--30"></i> <h1 class="padding-v--20 txt-size--22 txt-bold">{{_i}}Updates to the Twitter Terms of Service and Privacy Policy{{/i}}</h1> <p class="padding-t--5 padding-b--20 color-twitter-dark-gray txt-size--14">{{_i}}Twitter is updating its Terms and Privacy Policy. To continue using TweetDeck, youâ€™ll need to visit Twitterâ€™s website and agree to the updated Terms and Privacy Policy.{{/i}}</p> <button class="js-next margin-t--10 margin-b--20 Button Button--primary">Next</button> <p class="padding-v--30 color-twitter-dark-gray txt-size--14">{{_i}}For more information, visit the{{/i}} <a href="https://help.twitter.com">{{_i}}Help Center{{/i}}</a>.</p> </div>');
+                '<div data-testid="gdprConsentModal" class="txt-center padding-v--30 padding-h--50 width--523"> <i class="padding-v--30 icon icon-twitter-bird color-twitter-blue txt-size--30"></i> <h1 class="padding-v--20 txt-size--22 txt-bold">{{_i}}Updates to the Twitter Terms of Service and Privacy Policy{{/i}}</h1> <p class="padding-t--5 padding-b--20 color-twitter-dark-gray txt-size--14">{{_i}}Twitter is updating its Terms and Privacy Policy. To continue using TweetDeck, you’ll need to visit Twitter’s website and agree to the updated Terms and Privacy Policy.{{/i}}</p> <button class="js-next margin-t--10 margin-b--20 Button Button--primary">Next</button> <p class="padding-v--30 color-twitter-dark-gray txt-size--14">{{_i}}For more information, visit the{{/i}} <a href="https://help.twitter.com">{{_i}}Help Center{{/i}}</a>.</p> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -19308,7 +19308,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="color-twitter-darker-gray txt-size--12 width--430 margin-a-auto padding-t--5 padding-b--10"> <p> {{_i}}By clicking â€œTry it nowâ€, you agree to the {{/i}}<a href="https://help.twitter.com/en/rules-and-policies/tweetdeck-preview-terms" target="_blank">{{_i}}TweetDeck Preview Terms{{/i}}</a>{{_i}}, which incorporate our {{/i}}<a href="https://twitter.com/tos" target="_blank">{{_i}}Twitter Terms of Service{{/i}}</a>{{_i}}, as well as our {{/i}}<a href="https://twitter.com/privacy" target="_blank">{{_i}}Privacy Policy{{/i}}</a>. </p> </div>');
+                '<div class="color-twitter-darker-gray txt-size--12 width--430 margin-a-auto padding-t--5 padding-b--10"> <p> {{_i}}By clicking “Try it now”, you agree to the {{/i}}<a href="https://help.twitter.com/en/rules-and-policies/tweetdeck-preview-terms" target="_blank">{{_i}}TweetDeck Preview Terms{{/i}}</a>{{_i}}, which incorporate our {{/i}}<a href="https://twitter.com/tos" target="_blank">{{_i}}Twitter Terms of Service{{/i}}</a>{{_i}}, as well as our {{/i}}<a href="https://twitter.com/privacy" target="_blank">{{_i}}Privacy Policy{{/i}}</a>. </p> </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -19422,7 +19422,7 @@ document.body.addEventListener("click", function (e) {
         "use strict";
         i.r(t),
             (t.default =
-                '<div class="{{#loading}}is-loading{{/loading}}"> {{#loading}} <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loadingâ€¦{{/i}}"> {{/loading}} {{^loading}} <a href="#" class="js-dismiss mdl-dismiss link-normal-dark"> <i class="icon icon-close color-twitter-white"></i> </a> {{/loading}} {{#twitterProfile}} <div class="s-profile prf {{#isWithHeld}}prf-withheld{{/isWithHeld}}"> {{#profile}} <div class="prf-header" style="background-image: url({{profileBannerURL}})"> <div class="prf-header-inner-overlay"></div> <div class="width-p--85 margin-a-auto position-rel padding-b--20"> <a class="js-action-url link-clean" href="{{getProfileURL}}" target="_blank"> <span class="prf-img"> {{#isWithHeld}} <div class="avatar size73 avatar-border--2"></div> {{/isWithHeld}} {{^isWithHeld}} <img src="{{biggerProfileImageURL}}" class="avatar size73 avatar-border--2"> {{/isWithHeld}} </span> <strong class="fullname txt-size--24 hyphenate">{{{emojifiedName}}} {{#isVerified}}<i title="{{_i}}Verified account{{/i}}" class="js-show-tip sprite sprite-verified"></i>{{/isVerified}}{{#isTranslator}}<i title="{{_i}}Translator{{/i}}" class="js-show-tip sprite sprite-translator"></i>{{/isTranslator}}</strong> <p class="username">@{{screenName}}{{#isProtected}}<i class="icon icon-protected"></i>{{/isProtected}}<span class="prf-follow-status">{{_i}}Follows @{{preferredAccount}}{{/i}}</span></p> </a> <p class="prf-bio">{{{bio}}}</p> {{^isWithHeld}} <p class="location txt-ellipsis"> {{location}}{{#getDisplayURL}}{{#location}}&nbsp;&nbsp;<strong>&middot;</strong>&nbsp;&nbsp;{{/location}}<a href="{{url}}" class="prf-siteurl js-action-url" target="_blank">{{getDisplayURL}}</a>{{/getDisplayURL}} </p> <p class="js-show-tip inline-block margin-t--10 is-default" title="{{prettyTimeDateJoinedDate}}"> {{_i}}Joined{{/i}}&nbsp;{{prettyJoinedDate}} </p> {{/isWithHeld}} </div> </div> {{/profile}} {{^isWithHeld}} <div class="prf-actions"> {{> profile_card_stats}} <div class="js-social-proof social-proof-container txt-size--13 cf padding-al is-hidden"></div> <div class="js-profile-columns"> <ul class="lst-profile cf"> {{#displayOrderProfile}} <li class="js-item-launch {{class}}" data-action="open" data-type="{{type}}"> <a href="#"> <i class="icon {{columnIconClass}}"></i> <span class="txt-ellipsis">{{title}}</span> </a> </li> {{/displayOrderProfile}} </ul> </div> </div> {{/isWithHeld}} </div> {{/twitterProfile}} </div>');
+                '<div class="{{#loading}}is-loading{{/loading}}"> {{#loading}} <img src="{{#asset}}/global/backgrounds/spinner_large_white.gif{{/asset}}" alt="{{_i}}Loading…{{/i}}"> {{/loading}} {{^loading}} <a href="#" class="js-dismiss mdl-dismiss link-normal-dark"> <i class="icon icon-close color-twitter-white"></i> </a> {{/loading}} {{#twitterProfile}} <div class="s-profile prf {{#isWithHeld}}prf-withheld{{/isWithHeld}}"> {{#profile}} <div class="prf-header" style="background-image: url({{profileBannerURL}})"> <div class="prf-header-inner-overlay"></div> <div class="width-p--85 margin-a-auto position-rel padding-b--20"> <a class="js-action-url link-clean" href="{{getProfileURL}}" target="_blank"> <span class="prf-img"> {{#isWithHeld}} <div class="avatar size73 avatar-border--2"></div> {{/isWithHeld}} {{^isWithHeld}} <img src="{{biggerProfileImageURL}}" class="avatar size73 avatar-border--2"> {{/isWithHeld}} </span> <strong class="fullname txt-size--24 hyphenate">{{{emojifiedName}}} {{#isVerified}}<i title="{{_i}}Verified account{{/i}}" class="js-show-tip sprite sprite-verified"></i>{{/isVerified}}{{#isTranslator}}<i title="{{_i}}Translator{{/i}}" class="js-show-tip sprite sprite-translator"></i>{{/isTranslator}}</strong> <p class="username">@{{screenName}}{{#isProtected}}<i class="icon icon-protected"></i>{{/isProtected}}<span class="prf-follow-status">{{_i}}Follows @{{preferredAccount}}{{/i}}</span></p> </a> <p class="prf-bio">{{{bio}}}</p> {{^isWithHeld}} <p class="location txt-ellipsis"> {{location}}{{#getDisplayURL}}{{#location}}&nbsp;&nbsp;<strong>&middot;</strong>&nbsp;&nbsp;{{/location}}<a href="{{url}}" class="prf-siteurl js-action-url" target="_blank">{{getDisplayURL}}</a>{{/getDisplayURL}} </p> <p class="js-show-tip inline-block margin-t--10 is-default" title="{{prettyTimeDateJoinedDate}}"> {{_i}}Joined{{/i}}&nbsp;{{prettyJoinedDate}} </p> {{/isWithHeld}} </div> </div> {{/profile}} {{^isWithHeld}} <div class="prf-actions"> {{> profile_card_stats}} <div class="js-social-proof social-proof-container txt-size--13 cf padding-al is-hidden"></div> <div class="js-profile-columns"> <ul class="lst-profile cf"> {{#displayOrderProfile}} <li class="js-item-launch {{class}}" data-action="open" data-type="{{type}}"> <a href="#"> <i class="icon {{columnIconClass}}"></i> <span class="txt-ellipsis">{{title}}</span> </a> </li> {{/displayOrderProfile}} </ul> </div> </div> {{/isWithHeld}} </div> {{/twitterProfile}} </div>');
     },
     function (e, t, i) {
         "use strict";
@@ -20112,9 +20112,9 @@ document.body.addEventListener("click", function (e) {
             },
             regexps: {
                 name: /\S+/,
-                username: /^[@ï¼ ]?([a-zA-Z0-9_]{1,15})$/,
-                usernameWithAt: /^[@ï¼ ]{1}([a-zA-Z0-9_]{1,15}) /,
-                usernameWithSpace: /^[@ï¼ ]{1}(\w{1,15})\s*$/,
+                username: /^[@＠]?([a-zA-Z0-9_]{1,15})$/,
+                usernameWithAt: /^[@＠]{1}([a-zA-Z0-9_]{1,15}) /,
+                usernameWithSpace: /^[@＠]{1}(\w{1,15})\s*$/,
                 email: /^[\w-]+([^@,\s\<\>\(\)]*[\w-]+)?\@[\w-]+(\.[\w-]+)*\.[a-z]{2,}$/i,
                 tokenSeparator: /[\s-_]+/,
             },
@@ -22419,9 +22419,9 @@ document.body.addEventListener("click", function (e) {
                 );
         })
             .statics({
-                username: /^[+\/\.<>()|\\=]?[@ï¼ ]([a-zA-Z0-9_]{1,20})$/,
+                username: /^[+\/\.<>()|\\=]?[@＠]([a-zA-Z0-9_]{1,20})$/,
                 dmUsername: /(.*)/,
-                hashtag: /^[#ï¼ƒ]([a-zA-Z0-9_]+)/,
+                hashtag: /^[#＃]([a-zA-Z0-9_]+)/,
                 SELECT: "td-autocomplete-select",
                 spaceBoundary: /\s|$/,
                 wordEnd: /[^+\/.<>()|\\=\s]+$/,
@@ -24597,7 +24597,7 @@ document.body.addEventListener("click", function (e) {
                     e.name
                 )),
                 (this.loadingPane = new TD.components.OpenColumnPlaceholder(
-                    (0, l.default)("Loading List membersâ€¦")
+                    (0, l.default)("Loading List members…")
                 )),
                 (this.memberList = new TD.components.ListMemberList()),
                 this.$title.html(
@@ -30492,7 +30492,7 @@ document.body.addEventListener("click", function (e) {
                     })
                     .map(function (e) {
                         return {
-                            label: (0, a.default)("Edit List â€” â€œ{{listName}}â€ by @{{screenName}}", {
+                            label: (0, a.default)("Edit List — “{{listName}}” by @{{screenName}}", {
                                 listName: e.name,
                                 screenName: e.user.screenName,
                             }),
@@ -32670,7 +32670,7 @@ document.body.addEventListener("click", function (e) {
                 if (
                     i &&
                     !t &&
-                    ((i = JSON.parse(i)), !(0, s.default)(i) && "Î”Q" in (0, n.default)(i)[0])
+                    ((i = JSON.parse(i)), !(0, s.default)(i) && "ΔQ" in (0, n.default)(i)[0])
                 )
                     return 2;
                 return !i && t && r ? 0 : 4;
@@ -33093,7 +33093,7 @@ document.body.addEventListener("click", function (e) {
                         null === this.stateCache &&
                             (t.assert(
                                 0 === this.deltaQ.length,
-                                "empty stateCache must coincide with empty Î”Q"
+                                "empty stateCache must coincide with empty ΔQ"
                             ),
                             (this.stateCache = (0, l.default)(this.state))),
                         this.stateCache
@@ -33125,7 +33125,7 @@ document.body.addEventListener("click", function (e) {
                     m.update("set list permutation", this, [i, s, n]);
                     var r = e.StoredDelta.listPermutator(i, s, n);
                     return (
-                        t.verboseLog("set list permutation", s, "â†’", n, "Î”s:", r),
+                        t.verboseLog("set list permutation", s, "→", n, "Δs:", r),
                         (this.deltaQ = this.deltaQ.concat(r)),
                         (this.stateCache = e.StoredDelta.applyMultiple(this.deltaQ, this.state)),
                         TD.config.debug_checks && this.checkCache(),
@@ -33270,7 +33270,7 @@ document.body.addEventListener("click", function (e) {
                     return (
                         !e.mtime && this.state.mtime && (e.mtime = this.state.mtime),
                         {
-                            Î”id: this.latestDelta(),
+                            Δid: this.latestDelta(),
                             state: this.transformForRemote(e, this.privateState),
                         }
                     );
@@ -33284,14 +33284,14 @@ document.body.addEventListener("click", function (e) {
                         0 !== this.deltaQ.length
                             ? (t.assert(
                                   null !== this.stateCache,
-                                  "if we have Î”s, we should have cache"
+                                  "if we have Δs, we should have cache"
                               ),
                               t.verboseLog("applying pending deltas", this, t.clone(this.deltaQ)),
                               (this.stateCache = e.StoredDelta.applyMultiple(
                                   this.deltaQ,
                                   this.state
                               )))
-                            : t.assert(null === this.stateCache, "if no Î”s, should have no cache"),
+                            : t.assert(null === this.stateCache, "if no Δs, should have no cache"),
                         this.postProcessNewRemoteState(),
                         TD.config.debug_checks && (t.stateLog("checking cache"), this.checkCache()),
                         h.notify(this.eventname + "/change", this);
@@ -33329,7 +33329,7 @@ document.body.addEventListener("click", function (e) {
                 }),
                 (f.prototype.checkCache = function () {
                     var i = e.StoredDelta.checkStateCache(this.state, this.deltaQ, this.stateCache);
-                    t.assert(i, "cache != state+Î”s");
+                    t.assert(i, "cache != state+Δs");
                 }),
                 (f.prototype.checkInvariants = function () {
                     this.hasApiid() ||
@@ -33348,7 +33348,7 @@ document.body.addEventListener("click", function (e) {
                               this.hasApiid() &&
                                   t.assert(
                                       null !== this.latestDelta(),
-                                      "latestDelta() must not return null for Î”id for dirty object"
+                                      "latestDelta() must not return null for Δid for dirty object"
                                   ))
                             : (t.assert(
                                   (0, c.default)(this.deltaQ),
@@ -33405,12 +33405,12 @@ document.body.addEventListener("click", function (e) {
                 (this.type = t),
                     e.assert(_[t] && b, "unknown type " + t),
                     (this.args = (0, g.default)(arguments).slice(1)),
-                    (this.id = "Î”" + new Date().getTime() + (0, p.default)(":")),
+                    (this.id = "Δ" + new Date().getTime() + (0, p.default)(":")),
                     y(t, this.args),
                     "init" === t &&
                         (e.verboseLog("initialisation delta", this.id, this.args[0]),
                         "mtime" in this.args[0] &&
-                            e.warn("WARNING init Î” contains mtime!", e.clone(this.args[0])));
+                            e.warn("WARNING init Δ contains mtime!", e.clone(this.args[0])));
             }
             var b = {
                     init: 1,
@@ -33468,7 +33468,7 @@ document.body.addEventListener("click", function (e) {
                             delete s.mtime,
                             (0, f.default)(n, s)
                                 ? (e.warn(
-                                      "WARNING Î” init_state === state",
+                                      "WARNING Δ init_state === state",
                                       e.clone(t),
                                       "init:",
                                       i.mtime,
@@ -33540,7 +33540,7 @@ document.body.addEventListener("click", function (e) {
                     n = _[this.type].apply(this, [i].concat(this.args));
                 return (
                     n ||
-                    (e.warn("WARNING: unable to apply Î”", this.toString(), "to", e.clone(t)),
+                    (e.warn("WARNING: unable to apply Δ", this.toString(), "to", e.clone(t)),
                     (0, m.default)(t))
                 );
             }),
@@ -33552,7 +33552,7 @@ document.body.addEventListener("click", function (e) {
                     var s = [],
                         r = (0, m.default)(i);
                     if (
-                        (e.verboseLog("StoredDelta.listPermutator", i, "â†’", n),
+                        (e.verboseLog("StoredDelta.listPermutator", i, "→", n),
                         i.length != (0, l.default)(i).length ||
                             n.length != (0, l.default)(n).length)
                     )
@@ -33723,9 +33723,9 @@ document.body.addEventListener("click", function (e) {
                 var i = (0, h.default)(e, function (e) {
                         return e.getStateForBackend();
                     }),
-                    n = (0, d.default)(i, "Î”id"),
+                    n = (0, d.default)(i, "Δid"),
                     r = (0, d.default)(i, "state");
-                o.push(this, "objs+Î”s", e, n, t),
+                o.push(this, "objs+Δs", e, n, t),
                     TD.config.debug_checks &&
                         ((0, u.default)(r, function (e) {
                             s.assert(
@@ -33794,7 +33794,7 @@ document.body.addEventListener("click", function (e) {
                     s.assert(e.length == i.length, "wrong number of responses/deltas!"),
                     s.verboseLog("objects", t, "deltas", i),
                     (0, u.default)(i, function (e) {
-                        s.assert(null !== e, "Î”id must not be null");
+                        s.assert(null !== e, "Δid must not be null");
                     });
                 var l,
                     d = n["x-td-mtime"] ?? new Date().toISOString();
@@ -33818,7 +33818,7 @@ document.body.addEventListener("click", function (e) {
                 s.verboseLog(this.toString() + ".pushObject()", this, e, t),
                     o.push(this, "object", e);
                 var i = e.getStateForBackend(),
-                    n = i["Î”id"],
+                    n = i["Δid"],
                     r = i.state;
                 s.assert(r.mtime, "for a test and set request, we expect (require) mtime");
                 var a = this.pushObjectRequest(t, r, e, n);
@@ -33870,7 +33870,7 @@ document.body.addEventListener("click", function (e) {
                 if (
                     (o.tsResult(this, e, t, i, n),
                     s.verboseLog("object", t, "delta", i),
-                    s.assert(null !== i, "Î”id must not be null"),
+                    s.assert(null !== i, "Δid must not be null"),
                     e instanceof r.Conflict)
                 )
                     s.verboseLog("_processTSResult: got a conflict:", e),
@@ -34596,7 +34596,7 @@ document.body.addEventListener("click", function (e) {
             ((m.prototype = new e.StoredObj(e.columnController)).eventname = "/storage/column"),
                 (m.prototype.getTitle = function () {
                     var e = this.get("title");
-                    return (0, o.default)(e) ? "loadingâ€¦" : e;
+                    return (0, o.default)(e) ? "loading…" : e;
                 }),
                 (m.prototype.setTitle = function (e) {
                     return this.set("title", e);
@@ -34853,7 +34853,7 @@ document.body.addEventListener("click", function (e) {
                     );
                 }),
                 (h.prototype.checkInvariants = function () {
-                    t.assert((0, s.default)(this.deltaQ), "Accounts must not have Î”s"),
+                    t.assert((0, s.default)(this.deltaQ), "Accounts must not have Δs"),
                         t.assert(null === this.stateCache, "Accounts do not use stateCache");
                 }),
                 (h.prototype.setIsVerified = function (e) {
@@ -35315,7 +35315,7 @@ document.body.addEventListener("click", function (e) {
                             TD.decider.updateFromBackend(e.decider);
                 }),
                 (h.ueberpull = function () {
-                    e.trace("Ã¼berpull");
+                    e.trace("überpull");
                     var t = i.succeed();
                     return (
                         t.addCallback(function () {
@@ -36437,7 +36437,7 @@ document.body.addEventListener("click", function (e) {
                             return _.default.getColumnType(e) === _.default.columnMetaTypes.SEARCH
                                 ? {
                                       column: e,
-                                      title: n + ": " + (0, w.default)("Search") + " â€œ" + a + "â€",
+                                      title: n + ": " + (0, w.default)("Search") + " “" + a + "”",
                                   }
                                 : {
                                       column: e,
@@ -36450,7 +36450,7 @@ document.body.addEventListener("click", function (e) {
                                     var i = e.column,
                                         n = e.title;
                                     return {
-                                        label: (0, w.default)("Go to column â€” {{title}}", {
+                                        label: (0, w.default)("Go to column — {{title}}", {
                                             title: n,
                                         }),
                                         shortcut:
@@ -36482,7 +36482,7 @@ document.body.addEventListener("click", function (e) {
                         s = i.map(function (e) {
                             var t = e.column;
                             return {
-                                label: "Remove column â€” " + e.title,
+                                label: "Remove column — " + e.title,
                                 apply: function () {
                                     return P.deleteColumn(t.model.getKey());
                                 },
@@ -37772,7 +37772,7 @@ document.body.addEventListener("click", function (e) {
             (TD.services.TwitterStatus.prototype._generateHTMLText = function () {
                 this.htmlText = TD.util.transform(this.text, this.entities);
                 let cleanText = this.text.replace(/\shttps:\/\/t.co\/[a-zA-Z0-9\-]{8,10}$/, "");
-                if (cleanText.endsWith("â€¦")) {
+                if (cleanText.endsWith("…")) {
                     if (this.text.length >= 100 && this.text.length < 400) {
                         let id = this.retweetedStatus ? this.retweetedStatus.id : this.id;
                         this.htmlText += ` <a href="https://twitter.com/${this.user ? this.user.screenName : "i"}/status/${id}" onclick="expandTweet(event, '${id}')" class="expand-tweet" data-clicked="false">Expand tweet</a>`;
@@ -39674,7 +39674,7 @@ document.body.addEventListener("click", function (e) {
                             }.bind(this)
                         );
                     }
-                    this.text.length > 140 && ((n = this.text.substr(0, 140) + "â€¦"), (t = !0)),
+                    this.text.length > 140 && ((n = this.text.substr(0, 140) + "…"), (t = !0)),
                         (t || i) &&
                             ((this.text = n.trim()),
                             (this.htmlText = TD.util.transform(this.text, this.entities))),
@@ -42762,7 +42762,7 @@ document.body.addEventListener("click", function (e) {
                 ];
                 return {
                     title: this.text,
-                    text: e.join(" â€¢ "),
+                    text: e.join(" • "),
                     img: i(843),
                 };
             });
@@ -51642,7 +51642,7 @@ document.body.addEventListener("click", function (e) {
                     if (this.isWriteOff())
                         return alert(
                             (0, a.default)(
-                                "Sorry â€“ editing scheduled tweets is currently unavailable."
+                                "Sorry – editing scheduled tweets is currently unavailable."
                             )
                         );
                     this.trigger("metric", {
@@ -53152,7 +53152,7 @@ document.body.addEventListener("click", function (e) {
                                             "color-twitter-darker-gray width--300 padding-b--20 margin-a-auto",
                                     },
                                     (0, u.default)(
-                                        "Weâ€™re glad to have you here. Weâ€™ve added new functionality to this\n          version of TweetDeck to help you get ahead. Your feedback will help us\n          to improve it."
+                                        "We’re glad to have you here. We’ve added new functionality to this\n          version of TweetDeck to help you get ahead. Your feedback will help us\n          to improve it."
                                     )
                                 ),
                                 c.default.createElement(
@@ -53166,10 +53166,10 @@ document.body.addEventListener("click", function (e) {
                                         {
                                             type: "primary",
                                             onPress: this.openColumnPicker.bind(this),
-                                            label: (0, u.default)("Letâ€™s go"),
+                                            label: (0, u.default)("Let’s go"),
                                             "data-testid": "confirmButton",
                                         },
-                                        (0, u.default)("Letâ€™s go")
+                                        (0, u.default)("Let’s go")
                                     )
                                 )
                             );
@@ -53360,7 +53360,7 @@ document.body.addEventListener("click", function (e) {
                                                       className: "padding-b--20",
                                                   },
                                                   (0, m.default)(
-                                                      "Your opinion is important to us, weâ€™d love to hear about your experience so far!"
+                                                      "Your opinion is important to us, we’d love to hear about your experience so far!"
                                                   )
                                               )
                                           ),
@@ -55010,7 +55010,7 @@ document.body.addEventListener("click", function (e) {
                         ],
                         n: [
                             {
-                                label: (0, a.default)("Compose â€” New Tweet"),
+                                label: (0, a.default)("Compose — New Tweet"),
                                 shortcut: {
                                     key: "n",
                                 },
@@ -55112,7 +55112,7 @@ document.body.addEventListener("click", function (e) {
                         ],
                         d: [
                             {
-                                label: (0, a.default)("Compose â€” New Direct Message"),
+                                label: (0, a.default)("Compose — New Direct Message"),
                                 shortcut: {
                                     key: "d",
                                 },
@@ -55643,7 +55643,7 @@ document.body.addEventListener("click", function (e) {
                                 id: "gdpr-consent-banner",
                                 isUndismissable: !0,
                                 text: (0, n.default)(
-                                    "Every account youâ€™re using in TweetDeck will need to agree to the\n                        updated Terms and Privacy Policy on {{{twitterLink}}}. Only people\n                        with account passwords can complete the process.",
+                                    "Every account you’re using in TweetDeck will need to agree to the\n                        updated Terms and Privacy Policy on {{{twitterLink}}}. Only people\n                        with account passwords can complete the process.",
                                     {
                                         twitterLink:
                                             '<a class="color-twitter-white link-current-color link-underline" href="https://twitter.com">Twitter.com</a>',
@@ -57003,7 +57003,7 @@ document.body.addEventListener("click", function (e) {
                     (this.getCustomTimelinePermalinkURLWithDescription = function () {
                         var e = this.getCustomTimelineDataForPermalink(),
                             t = m.default.toHtmlFromRaw(
-                                "â€œ{{name}}â€ - @{{username}} â€œhttps://twitter.com/{{username}}/timelines/{{id}}â€",
+                                "“{{name}}” - @{{username}} “https://twitter.com/{{username}}/timelines/{{id}}”",
                                 {
                                     name: e.name,
                                     username: e.username,
@@ -57157,7 +57157,7 @@ document.body.addEventListener("click", function (e) {
                     (this.handleSerializedColumn = function (e, t) {
                         if (t.columnId === this.columnKey) {
                             var i = m.default.toHtmlFromRaw(
-                                "Check out this TweetDeck column: â€œ{{url}}â€",
+                                "Check out this TweetDeck column: “{{url}}”",
                                 {
                                     name: this.column.model.getTitle(),
                                     url: t.url,
@@ -60478,11 +60478,11 @@ document.body.addEventListener("click", function (e) {
                         },
                         {
                             value: TD.vo.UserFilter.FROM_USER,
-                            title: (0, n.default)("specific userâ€¦"),
+                            title: (0, n.default)("specific user…"),
                         },
                         {
                             value: this.attr.FROM_ME,
-                            title: (0, n.default)("meâ€¦"),
+                            title: (0, n.default)("me…"),
                         },
                         {
                             value: TD.vo.UserFilter.FROM_VERIFIED,
@@ -60493,7 +60493,7 @@ document.body.addEventListener("click", function (e) {
                         e &&
                             i.push({
                                 value: TD.vo.UserFilter.FROM_LIST,
-                                title: (0, n.default)("members of Listâ€¦"),
+                                title: (0, n.default)("members of List…"),
                             }),
                         t &&
                             i.splice(1, 0, {
@@ -60511,11 +60511,11 @@ document.body.addEventListener("click", function (e) {
                         },
                         {
                             value: this.attr.MENTIONING_USER,
-                            title: (0, n.default)("specific userâ€¦"),
+                            title: (0, n.default)("specific user…"),
                         },
                         {
                             value: this.attr.MENTIONING_ME,
-                            title: (0, n.default)("meâ€¦"),
+                            title: (0, n.default)("me…"),
                         },
                     ];
                 }),
@@ -61014,7 +61014,7 @@ document.body.addEventListener("click", function (e) {
                 (this.renderSummary = function () {
                     var e = this.getMediaPreviewSizeText(),
                         t = this.getNotificationsText(),
-                        i = t.length && this.isColumnWithTweets() ? "Â·" : "";
+                        i = t.length && this.isColumnWithTweets() ? "·" : "";
                     this.$summarySelector.text(e + " " + i + " " + t);
                 }),
                 (this.render = function () {
@@ -66495,7 +66495,7 @@ document.body.addEventListener("click", function (e) {
                             },
                             {
                                 query: "beer -root",
-                                description: (0, n.default)('containing â€œbeerâ€ but not "root"'),
+                                description: (0, n.default)('containing “beer” but not "root"'),
                             },
                             {
                                 query: "#haiku",
@@ -66539,7 +66539,7 @@ document.body.addEventListener("click", function (e) {
                             {
                                 query: "superhero since:2015-12-21",
                                 description: (0, n.default)(
-                                    "containing â€œsuperheroâ€ and sent since â€œ2015-12-21â€ (year-month-day)"
+                                    "containing “superhero” and sent since “2015-12-21” (year-month-day)"
                                 ),
                             },
                             {
@@ -71088,7 +71088,7 @@ document.body.addEventListener("click", function (e) {
                                 break;
                             case "flag-media":
                                 (0, c.showNotification)({
-                                    message: (0, s.default)("Flagging mediaâ€¦"),
+                                    message: (0, s.default)("Flagging media…"),
                                 }),
                                     TD.controller.clients
                                         .getClient(o.account.getKey())
@@ -75824,7 +75824,7 @@ document.body.addEventListener("click", function (e) {
                               }))
                             : (0, c.showErrorNotification)({
                                   message: (0, o.default)(
-                                      "You cannot add a user to their own team â€” they can already contribute to this account."
+                                      "You cannot add a user to their own team — they can already contribute to this account."
                                   ),
                               });
                     }
