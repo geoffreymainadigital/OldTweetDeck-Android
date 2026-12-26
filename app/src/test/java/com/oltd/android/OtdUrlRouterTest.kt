@@ -135,4 +135,17 @@ class OtdUrlRouterTest {
         assertFalse(OtdUrlRouter.shouldKeepInWebView(null))
         assertFalse(OtdUrlRouter.isSameHost("ht tp://bad", "https://x.com"))
     }
+
+    @Test
+    fun isProfileSettingsUrl_routesEditProfileInWebView() {
+        assertTrue(OtdUrlRouter.isProfileSettingsUrl("https://twitter.com/settings/profile"))
+        assertTrue(OtdUrlRouter.isProfileSettingsUrl("https://x.com/settings/profile"))
+        assertTrue(OtdUrlRouter.isProfileSettingsUrl("https://x.com/settings/profile/"))
+        assertTrue(OtdUrlRouter.shouldKeepInWebView("https://twitter.com/settings/profile"))
+        assertTrue(OtdUrlRouter.shouldKeepInWebView("https://x.com/settings/profile"))
+
+        assertFalse(OtdUrlRouter.isProfileSettingsUrl("https://x.com/Settings"))
+        assertFalse(OtdUrlRouter.isProfileSettingsUrl("https://evil.com/settings/profile"))
+        assertFalse(OtdUrlRouter.isProfileSettingsUrl(null))
+    }
 }

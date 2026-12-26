@@ -10,6 +10,7 @@ object OtdUrlRouter {
 
     const val TARGET_TWEETDECK_URL = "https://x.com/i/tweetdeck"
     const val LOGIN_URL = "https://x.com/login"
+    const val PROFILE_SETTINGS_URL = "https://x.com/settings/profile"
     const val ASSET_PATH_PREFIX = "/__otd_assets__/"
 
     private val legacyTweetDeckHosts = setOf(
@@ -106,9 +107,23 @@ object OtdUrlRouter {
     }
 
     /**
+     * Returns true for X/Twitter's Edit Profile settings route so it opens inside the
+     * authenticated WebView on x.com instead of leaking to an unauthenticated browser
+     * where twitter.com/settings/profile can resolve to @Settings.
+     */
+    fun isProfileSettingsUrl(rawUrl: String?): Boolean {
+        val uri = parseUri(rawUrl) ?: return false
+        val scheme = uri.scheme?.lowercase() ?: return false
+        if (scheme != "https" && scheme != "http") return false
+        val host = uri.host?.lowercase() ?: return false
+        val path = uri.path?.lowercase() ?: ""
+        return host in xHosts && (path == "/settings/profile" || path.startsWith("/settings/profile/"))
+    }
+
+    /**
      * Returns true if the URL should stay inside the WebView (TweetDeck, login/OAuth flows,
-     * anti-bot challenges). External websites and t.co outbound links return false so they
-     * open in Custom Tabs without wiping the user's TweetDeck state.
+     * profile editor, anti-bot challenges). External websites and t.co outbound links return
+     * false so they open in Custom Tabs without wiping the user's TweetDeck state.
      */
     fun shouldKeepInWebView(rawUrl: String?): Boolean {
         val uri = parseUri(rawUrl) ?: return false
@@ -119,6 +134,7 @@ object OtdUrlRouter {
         if (isTweetDeckUrl(rawUrl)) return true
         if (isAuthFlowUrl(rawUrl)) return true
         if (isPostLoginHomeUrl(rawUrl)) return true
+        if (isProfileSettingsUrl(rawUrl)) return true
         // Allow root x.com/twitter.com redirects during login handoff
         val path = uri.path ?: ""
         return host in xHosts && (path.isEmpty() || path == "/")

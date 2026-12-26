@@ -2521,6 +2521,14 @@ const proxyRoutes = [
         path: "/1.1/dm/user_updates.json",
         method: "GET",
         afterRequest: (xhr) => {
+            try {
+                window.__OTD_DM_STATUS__ = {
+                    endpoint: "/1.1/dm/user_updates.json",
+                    status: xhr.status,
+                    length: xhr.responseText ? xhr.responseText.length : 0,
+                    ts: Date.now()
+                };
+            } catch (_) {}
             return xhr.responseText.replaceAll("\\/\\/ton.twitter.com\\/1.1", "\\/\\/ton.x.com\\/i");
         }
     },

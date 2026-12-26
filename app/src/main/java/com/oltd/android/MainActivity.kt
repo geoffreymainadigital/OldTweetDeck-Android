@@ -437,6 +437,12 @@ class MainActivity : AppCompatActivity() {
             return true
         }
 
+        if (OtdUrlRouter.isProfileSettingsUrl(url)) {
+            servedOtdShell = false
+            webView.loadUrl(OtdUrlRouter.PROFILE_SETTINGS_URL)
+            return true
+        }
+
         if (OtdUrlRouter.shouldKeepInWebView(url)) {
             return false
         }
@@ -573,6 +579,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun navigateBackOrFinish() {
+        if (OtdUrlRouter.isProfileSettingsUrl(currentMainUrl)) {
+            servedOtdShell = false
+            webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
+            return
+        }
         if (webView.canGoBack()) {
             webView.goBack()
         } else {
@@ -647,6 +658,29 @@ class MainActivity : AppCompatActivity() {
                     clearSessionAndRelogin(R.string.session_cleared)
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun getAppInfoJson(): String {
+            if (!isTrustedCaller()) return "{}"
+            val pkgInfo = try {
+                packageManager.getPackageInfo(packageName, 0)
+            } catch (_: Exception) {
+                null
+            }
+            val versionName = pkgInfo?.versionName ?: BuildConfig.VERSION_NAME
+            val versionCode = if (pkgInfo != null) {
+                androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pkgInfo)
+            } else {
+                BuildConfig.VERSION_CODE.toLong()
+            }
+            val buildType = if (BuildConfig.DEBUG) "Debug" else "Release"
+            return org.json.JSONObject().apply {
+                put("versionName", versionName)
+                put("versionCode", versionCode)
+                put("buildType", buildType)
+                put("applicationId", BuildConfig.APPLICATION_ID)
+            }.toString()
         }
 
         @JavascriptInterface
