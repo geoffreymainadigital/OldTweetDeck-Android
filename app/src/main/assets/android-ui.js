@@ -170,13 +170,12 @@
     }
 
     function enhanceSettingsModal(modal) {
-        if (!modal || modal.getAttribute("data-otd-settings-enhanced") === "1") return;
+        if (!modal || modal.querySelector(".otd-settings-about-tab")) return;
         var tabList = modal.querySelector(".mdl-column-sml .lst-group");
         var contentPane = modal.querySelector(".mdl-column-lrg") || modal.querySelector(".mdl-col-settings");
         var header = modal.querySelector(".mdl-header");
         if (!tabList || !contentPane || !header) return;
 
-        modal.setAttribute("data-otd-settings-enhanced", "1");
         modal.classList.add("otd-fullscreen-settings");
 
         // Add clear Back button to header

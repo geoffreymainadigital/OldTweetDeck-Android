@@ -522,6 +522,12 @@ html:not(.dark) .settings-modal .mdl {
 }
 
 /* Scrollable content area (only selected section scrolls) */
+.settings-modal .l-column-scrollv {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
 .settings-modal .mdl-column-lrg,
 .settings-modal.is-touch-modal .mdl-column-lrg,
 .settings-modal .mdl-col-settings,
