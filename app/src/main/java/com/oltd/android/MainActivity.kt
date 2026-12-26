@@ -5,7 +5,6 @@ import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.net.Uri
 import android.net.http.SslError
@@ -50,7 +49,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnResetSession: Button
 
     private lateinit var assetServer: OtdAssetServer
-    private lateinit var prefs: SharedPreferences
 
     // Modern desktop Chrome user-agent so X serves the desktop web stack
     private val desktopUserAgent =
@@ -83,14 +81,6 @@ class MainActivity : AppCompatActivity() {
         callback.onReceiveValue(uris)
     }
 
-    private var isDesktopMode: Boolean
-        get() = prefs.getBoolean(PREF_DESKTOP_MODE, false)
-        set(value) = prefs.edit().putBoolean(PREF_DESKTOP_MODE, value).apply()
-
-    private var isGlassMode: Boolean
-        get() = prefs.getBoolean(PREF_GLASS_MODE, true)
-        set(value) = prefs.edit().putBoolean(PREF_GLASS_MODE, value).apply()
-
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -100,7 +90,6 @@ class MainActivity : AppCompatActivity() {
             WebView.setWebContentsDebuggingEnabled(true)
         }
 
-        prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         assetServer = OtdAssetServer(assets)
 
         webView = findViewById(R.id.webView)
@@ -307,8 +296,6 @@ class MainActivity : AppCompatActivity() {
                     }
                     if (hasAuth) {
                         val response = assetServer.buildDocumentResponse(
-                            desktopMode = isDesktopMode,
-                            glassMode = isGlassMode,
                             isDebug = BuildConfig.DEBUG
                         )
                         if (response != null) {
@@ -375,7 +362,6 @@ class MainActivity : AppCompatActivity() {
                             webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
                             return
                         }
-                        applyUiModesToDom()
                     }
                     OtdUrlRouter.isAuthFlowUrl(url) -> {
                         servedOtdShell = false
@@ -594,18 +580,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun applyUiModesToDom() {
-        val desktopAction = if (isDesktopMode) "add" else "remove"
-        val glassAction = if (isGlassMode) "add" else "remove"
-        val js = """
-            if (document.body) {
-                document.body.classList.$desktopAction('otd-desktop-mode');
-                document.body.classList.$glassAction('otd-glass-mode');
-            }
-        """.trimIndent()
-        webView.evaluateJavascript(js, null)
-    }
-
     private fun clearSessionAndRelogin(toastResId: Int) {
         servedOtdShell = false
         mainFrameError = false
@@ -653,18 +627,6 @@ class MainActivity : AppCompatActivity() {
             servedOtdShell && OtdUrlRouter.isTrustedBridgeOrigin(currentMainUrl)
 
         @JavascriptInterface
-        fun isDesktopMode(): Boolean {
-            if (!isTrustedCaller()) return false
-            return this@MainActivity.isDesktopMode
-        }
-
-        @JavascriptInterface
-        fun isGlassMode(): Boolean {
-            if (!isTrustedCaller()) return false
-            return this@MainActivity.isGlassMode
-        }
-
-        @JavascriptInterface
         fun reloadApp() {
             if (!isTrustedCaller()) return
             runOnUiThread {
@@ -674,26 +636,6 @@ class MainActivity : AppCompatActivity() {
                 errorLayout.visibility = View.GONE
                 webView.visibility = View.VISIBLE
                 webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
-            }
-        }
-
-        @JavascriptInterface
-        fun toggleLayoutMode() {
-            if (!isTrustedCaller()) return
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                isDesktopMode = !isDesktopMode
-                applyUiModesToDom()
-            }
-        }
-
-        @JavascriptInterface
-        fun toggleGlassMode() {
-            if (!isTrustedCaller()) return
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                isGlassMode = !isGlassMode
-                applyUiModesToDom()
             }
         }
 
@@ -722,9 +664,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "OldTweetDeck"
-        private const val PREFS_NAME = "otd_prefs"
-        private const val PREF_DESKTOP_MODE = "desktop_mode"
-        private const val PREF_GLASS_MODE = "glass_mode"
         private const val JS_BRIDGE_NAME = "OtdAndroidBridge"
         private const val BG_DARK_COLOR = 0xFF15202B.toInt()
     }

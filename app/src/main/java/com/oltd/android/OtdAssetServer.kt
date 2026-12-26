@@ -28,8 +28,6 @@ class OtdAssetServer(private val assets: AssetManager) {
     private var cachedIndexHtml: String? = null
 
     fun buildDocumentResponse(
-        desktopMode: Boolean,
-        glassMode: Boolean,
         isDebug: Boolean
     ): WebResourceResponse? {
         val rawHtml = try {
@@ -46,21 +44,10 @@ class OtdAssetServer(private val assets: AssetManager) {
             <link rel="stylesheet" id="otd-mobile-css" href="https://x.com${prefix}mobile.css">
         """.trimIndent()
 
-        val debugFlag = if (isDebug) "window.__OTD_DEBUG__ = true;" else ""
-        val layoutSetup = if (desktopMode) {
-            "document.body && document.body.classList.add('otd-desktop-mode');"
-        } else {
-            ""
-        }
-        val glassSetup = if (glassMode) {
-            "document.body && document.body.classList.add('otd-glass-mode');"
-        } else {
-            ""
-        }
+        val debugScript = if (isDebug) "<script>window.__OTD_DEBUG__ = true;</script>\n" else ""
 
         val scriptTags = """
-            <script>$debugFlag$layoutSetup$glassSetup</script>
-            <script src="https://x.com${prefix}challenge.js"></script>
+            $debugScript<script src="https://x.com${prefix}challenge.js"></script>
             <script src="https://x.com${prefix}interception.js"></script>
             <script src="https://x.com${prefix}vendor.js"></script>
             <script src="https://x.com${prefix}bundle.js"></script>
@@ -86,7 +73,7 @@ class OtdAssetServer(private val assets: AssetManager) {
             "Content-Type" to "text/html; charset=utf-8"
         )
         if (isDebug) {
-            Log.d(TAG, "Served native OldTweetDeck HTML shell (${bytes.size} bytes, desktopMode=$desktopMode)")
+            Log.d(TAG, "Served native OldTweetDeck HTML shell (${bytes.size} bytes)")
         }
         return WebResourceResponse("text/html", "utf-8", 200, "OK", headers, ByteArrayInputStream(bytes))
     }

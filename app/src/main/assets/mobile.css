@@ -1,6 +1,16 @@
-/* Mobile layout overrides for OldTweetDeck on Android phones.
- * Disabled automatically if body has .otd-desktop-mode or on wide screens (> 768px).
- */
+/* ==========================================================================
+ * OldTweetDeck Android — Permanent Phone Layout & Full-App Glassmorphism UI
+ *
+ * Architecture notes for Chromium Android WebView:
+ * 1. Phone layout and Glass UI are permanent; Light vs. Dark (html.dark vs.
+ *    html:not(.dark)) is the only appearance choice.
+ * 2. Sidebar glass uses .app-header::before (sibling of .dropdown-menu, NOT
+ *    an ancestor) so .app-header never creates a Backdrop Root that blocks
+ *    .dropdown-menu from blurring tweets behind it.
+ * 3. Every sidebar section is locked to 52px width (overriding bundle.css's
+ *    min-width: 60px on .app-header-inner and asymmetric margins/paddings on
+ *    .app-nav-tab and .tweet-button) for uniform icon alignment.
+ * ========================================================================== */
 
 html,
 body {
@@ -9,176 +19,465 @@ body {
     text-size-adjust: 100%;
 }
 
-/* Match Android dark theme before TweetDeck finishes hydrating */
-body#injected-body {
-    background-color: #15202b;
+/* Match theme background before TweetDeck finishes hydrating */
+html.dark body#injected-body {
+    background-color: #0e1c2e;
 }
 
-@media (max-width: 768px) {
-    body:not(.otd-desktop-mode) .app-header,
-    html.dark body:not(.otd-desktop-mode) .app-header {
-        width: 52px !important;
-    }
-
-    body:not(.otd-desktop-mode) .app-header .app-header-inner,
-    html.dark body:not(.otd-desktop-mode) .app-header .app-header-inner {
-        width: 52px !important;
-        padding: 8px 6px !important;
-    }
-
-    body:not(.otd-desktop-mode) .app-header .hide-condensed,
-    body:not(.otd-desktop-mode) .app-header .tweet-button .label,
-    body:not(.otd-desktop-mode) .app-header .invisible-in-contracted-header,
-    body:not(.otd-desktop-mode) .app-header a[data-action="change-sidebar-width"],
-    body:not(.otd-desktop-mode) .column-nav-flyout,
-    body:not(.otd-desktop-mode) .js-column-nav-flyout,
-    body:not(.otd-desktop-mode) .tooltip {
-        display: none !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-    }
-
-    body:not(.otd-desktop-mode) .app-header .app-nav-link,
-    body:not(.otd-desktop-mode) .app-header .app-nav-tab {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        text-align: center !important;
-    }
-
-    body:not(.otd-desktop-mode) .app-content,
-    html.dark body:not(.otd-desktop-mode) .app-content {
-        left: 52px !important;
-    }
-
-    /* Smooth horizontal snap-scrolling, one full column per phone screen */
-    body:not(.otd-desktop-mode) .app-columns-container {
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-    }
-
-    body:not(.otd-desktop-mode) .app-columns {
-        padding: 0 !important;
-    }
-
-    body:not(.otd-desktop-mode) .column,
-    body:not(.otd-desktop-mode) .is-narrow-columns .column,
-    body:not(.otd-desktop-mode) .is-wide-columns .column,
-    html.dark body:not(.otd-desktop-mode) .column {
-        width: calc(100vw - 52px) !important;
-        min-width: calc(100vw - 52px) !important;
-        max-width: calc(100vw - 52px) !important;
-        margin: 0 !important;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-    }
-
-    /* Smooth vertical scrolling inside columns */
-    body:not(.otd-desktop-mode) .column-scroller {
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-    }
-
-    /* Compose & search drawers fit cleanly within the viewport */
-    body:not(.otd-desktop-mode) .drawer,
-    body:not(.otd-desktop-mode) .drawer.wide,
-    html.dark body:not(.otd-desktop-mode) .drawer,
-    html.dark body:not(.otd-desktop-mode) .drawer.wide {
-        width: calc(100vw - 52px) !important;
-        max-width: calc(100vw - 52px) !important;
-        left: calc(-100vw + 52px) !important;
-    }
-
-    body:not(.otd-desktop-mode) .is-open .app-content,
-    body:not(.otd-desktop-mode) .app-content.is-open {
-        -webkit-transform: translateX(calc(100vw - 52px)) !important;
-        transform: translateX(calc(100vw - 52px)) !important;
-    }
-
-    /* Modals & dialogs fit phone width */
-    body:not(.otd-desktop-mode) .ovl,
-    body:not(.otd-desktop-mode) .ovl-plain {
-        padding: 8px !important;
-        overflow-y: auto !important;
-    }
-
-    body:not(.otd-desktop-mode) .mdl,
-    html.dark body:not(.otd-desktop-mode) .mdl {
-        width: calc(100vw - 16px) !important;
-        max-width: calc(100vw - 16px) !important;
-        max-height: 92vh !important;
-        height: auto !important;
-        min-height: 240px;
-        overflow-y: auto !important;
-        margin: 8px auto !important;
-    }
-
-    body:not(.otd-desktop-mode) .mdl-column-med,
-    body:not(.otd-desktop-mode) .mdl-column-lrg,
-    body:not(.otd-desktop-mode) .mdl-column-rhs {
-        width: 100% !important;
-        float: none !important;
-    }
-
-    /* Prevent accidental input zoom and improve touch ergonomics */
-    body:not(.otd-desktop-mode) textarea,
-    body:not(.otd-desktop-mode) input[type="text"],
-    body:not(.otd-desktop-mode) input[type="search"] {
-        font-size: 16px !important;
-    }
-
-    body:not(.otd-desktop-mode) .tweet-action {
-        padding: 6px 8px !important;
-        min-height: 36px;
-        display: inline-flex !important;
-        align-items: center;
-    }
-
-    body:not(.otd-desktop-mode) .column-header-link,
-    body:not(.otd-desktop-mode) .js-column-back {
-        min-width: 36px;
-        min-height: 36px;
-    }
-
-    body:not(.otd-desktop-mode) .media-img,
-    body:not(.otd-desktop-mode) .tweet-img img {
-        max-width: 100% !important;
-    }
+html:not(.dark) body#injected-body {
+    background-color: #dce9f5;
 }
 
 /* ==========================================================================
- * Full-Application Glassmorphism UI Mode (.otd-glass-mode on <body>)
- *
- * Architecture notes for Chromium Android WebView:
- * 1. Rich ambient mesh gradient on body/.application/.app-columns-container
- *    provides visual depth behind all frosted surfaces.
- * 2. Sidebar glass uses .app-header::before (sibling of .dropdown-menu, NOT
- *    an ancestor) so .app-header never creates a Backdrop Root that blocks
- *    .dropdown-menu from blurring tweets behind it.
- * 3. Tweets stay naturally integrated into the frosted timeline surface with
- *    subtle translucent hairline dividers (no individual tweet-card boxing).
+ * 1. PERMANENT PHONE LAYOUT & SIDEBAR ALIGNMENT
  * ========================================================================== */
 
-/* Shared structural polish in Glass UI */
-body.otd-glass-mode .app-header {
-    background: transparent !important;
+.app-header,
+html.dark .app-header,
+html:not(.dark) .app-header {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
     position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
 }
 
-body.otd-glass-mode .app-header-inner,
-body.otd-glass-mode .app-navigator,
-body.otd-glass-mode .column-navigator,
-body.otd-glass-mode .column-nav-list,
-body.otd-glass-mode .column-nav-item,
-body.otd-glass-mode .column-nav-link,
-body.otd-glass-mode .app-nav-link,
-body.otd-glass-mode .app-nav-tab,
-body.otd-glass-mode .app-title {
+.app-header .app-header-inner,
+html.dark .app-header .app-header-inner,
+html:not(.dark) .app-header .app-header-inner {
+    width: 52px !important;
+    min-width: 0 !important;
+    max-width: 52px !important;
+    padding: 8px 0 0 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    height: 100% !important;
+}
+
+/* Never override TweetDeck's .is-hidden state inside the sidebar */
+.app-header .is-hidden {
+    display: none !important;
+}
+
+/* Hide desktop-only labels, tooltips, flyouts, and sidebar-width toggle */
+.app-header .hide-condensed,
+.app-header .tweet-button .label,
+.app-header .invisible-in-contracted-header,
+.app-header a[data-action="change-sidebar-width"],
+.column-nav-flyout,
+.js-column-nav-flyout,
+.tooltip {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Clear all solid TweetDeck sidebar container backgrounds */
+.app-header-inner,
+.app-navigator,
+.column-navigator,
+.column-nav-list,
+.column-nav-item,
+.column-nav-link,
+.column-nav-updates,
+.app-nav-link,
+.app-nav-tab,
+.app-title,
+.attach-compose-buttons {
     background-color: transparent !important;
     background-image: none !important;
+    box-shadow: none !important;
 }
 
-body.otd-glass-mode .app-header::before {
+/* Compose button — centered 36x36 circle */
+.app-header .attach-compose-buttons:empty {
+    display: none !important;
+}
+
+.app-header .attach-compose-buttons:not(:empty) {
+    width: 52px !important;
+    margin: 0 0 4px 0 !important;
+    padding: 0 !important;
+}
+
+.app-header .tweet-button:not(.is-hidden),
+.is-condensed .app-header .tweet-button:not(.is-hidden) {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    margin: 2px auto 6px auto !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 18px rgba(29, 161, 242, 0.42) !important;
+}
+
+.app-header .tweet-button .icon-compose,
+.app-header .tweet-button .icon-compose-dm,
+.is-condensed .app-header .tweet-button .icon-compose,
+.is-condensed .app-header .tweet-button .icon-compose-dm {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+}
+
+/* Search button in sidebar */
+.app-header .app-search {
+    width: 52px !important;
+    height: 40px !important;
+    margin: 4px 0 8px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+
+.app-header .app-search .app-search-fake {
+    position: static !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.app-header .app-search-fake .icon,
+.app-header .app-search-fake .Icon {
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+/* Column navigator & bottom app navigator — uniform 52px rail */
+.app-header .column-navigator {
+    position: absolute !important;
+    top: 102px !important;
+    bottom: 236px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 52px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.app-header .attach-compose-buttons:not(:empty) ~ .column-navigator {
+    top: 144px !important;
+}
+
+.app-header .column-nav-list {
+    width: 52px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.app-header .column-nav-item {
+    width: 52px !important;
+    margin: 2px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.app-header .column-nav-link:not(.is-hidden),
+.app-header .app-nav-link:not(.is-hidden),
+.app-header .app-nav-tab:not(.is-hidden) {
+    width: 40px !important;
+    height: 40px !important;
+    margin: 2px auto !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    float: none !important;
+}
+
+.app-header .app-nav-link .obj-left,
+.app-header .app-nav-tab .obj-left {
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.app-header .column-nav-link .icon,
+.app-header .column-nav-link .Icon,
+.app-header .app-nav-link .icon,
+.app-header .app-nav-link .Icon,
+.app-header .app-nav-tab .icon,
+.app-header .app-nav-tab .Icon {
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    position: static !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+/* Keep sidebar column index numbers cleanly inset inside each 40x40 tile */
+.app-header .column-nav-link:after,
+.is-condensed .app-header .column-nav-link:hover:after,
+.is-condensed .app-header .draggable-dragging .column-nav-link:after {
+    right: 2px !important;
+    top: auto !important;
+    bottom: 2px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
+}
+
+.app-header .app-navigator {
+    position: absolute !important;
+    width: 52px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 104px !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+.app-header .js-account-summary {
+    width: 52px !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.app-header .app-title:not(.is-hidden) {
+    width: 52px !important;
+    height: 48px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.app-header .app-title .tweetdeck-logo {
+    margin: 0 auto !important;
+}
+
+/* Main content area offset by 52px sidebar */
+.app-content,
+html.dark .app-content,
+html:not(.dark) .app-content {
+    left: 52px !important;
+}
+
+/* Smooth horizontal snap-scrolling, one full column per phone screen */
+.app-columns-container {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+.app-columns {
+    padding: 0 !important;
+}
+
+.column,
+.is-narrow-columns .column,
+.is-wide-columns .column,
+html.dark .column,
+html:not(.dark) .column {
+    width: calc(100vw - 52px) !important;
+    min-width: calc(100vw - 52px) !important;
+    max-width: calc(100vw - 52px) !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* Smooth vertical scrolling inside columns */
+.column-scroller {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+/* Compose & search drawers fit cleanly within the viewport */
+.drawer,
+.drawer.wide,
+html.dark .drawer,
+html.dark .drawer.wide,
+html:not(.dark) .drawer,
+html:not(.dark) .drawer.wide {
+    width: calc(100vw - 52px) !important;
+    max-width: calc(100vw - 52px) !important;
+    left: calc(-100vw + 52px) !important;
+}
+
+.is-open .app-content,
+.app-content.is-open {
+    -webkit-transform: translateX(calc(100vw - 52px)) !important;
+    transform: translateX(calc(100vw - 52px)) !important;
+}
+
+/* Modals & dialogs fit phone width */
+.ovl,
+.ovl-plain {
+    padding: 8px !important;
+    overflow-y: auto !important;
+}
+
+.mdl,
+html.dark .mdl,
+html:not(.dark) .mdl {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: 92vh !important;
+    height: auto !important;
+    min-height: 240px;
+    overflow-y: auto !important;
+    margin: 8px auto !important;
+}
+
+.mdl-column-med,
+.mdl-column-lrg,
+.mdl-column-rhs {
+    width: 100% !important;
+    float: none !important;
+}
+
+/* Settings modal: stack navigation tabs as a compact top bar so options get full phone width */
+.settings-modal .mdl-content,
+.settings-modal.is-touch-modal .mdl-content {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    overflow: hidden !important;
+}
+
+.settings-modal .mdl-column-sml,
+.settings-modal.is-touch-modal .mdl-column-sml {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    float: none !important;
+    border-right: none !important;
+}
+
+.settings-modal .mdl-column-sml .lst-group,
+.settings-modal.is-touch-modal .mdl-column-sml .lst-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.settings-modal .mdl-column-sml .lst-group > li,
+.settings-modal.is-touch-modal .mdl-column-sml .lst-group > li {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    text-align: center !important;
+}
+
+.settings-modal .mdl-column-sml .lst-group > li > a,
+.settings-modal.is-touch-modal .mdl-column-sml .lst-group > li > a {
+    padding: 10px 6px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.settings-modal .mdl-column-lrg,
+.settings-modal.is-touch-modal .mdl-column-lrg,
+.settings-modal .mdl-col-settings {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 56vh !important;
+    float: none !important;
+    border-left: none !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 12px 14px !important;
+}
+
+.settings-modal .control-group,
+.settings-modal .controls {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.settings-modal label.checkbox,
+.settings-modal label.radio {
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+html.dark .settings-modal .mdl-col-settings {
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html:not(.dark) .settings-modal .mdl-col-settings {
+    border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Light Theme unread DM badge: match light glass border instead of dark #1c2938 */
+html:not(.dark) .numbered-badge-onnav {
+    border-color: rgba(248, 252, 255, 0.92) !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Prevent accidental input zoom and improve touch ergonomics */
+textarea,
+input[type="text"],
+input[type="search"] {
+    font-size: 16px !important;
+}
+
+.tweet-action {
+    padding: 6px 8px !important;
+    min-height: 36px;
+    display: inline-flex !important;
+    align-items: center;
+}
+
+.column-header-link,
+.js-column-back {
+    min-width: 36px;
+    min-height: 36px;
+}
+
+.media-img,
+.tweet-img img {
+    max-width: 100% !important;
+}
+
+/* ==========================================================================
+ * 2. SHARED GLASSMORPHISM STRUCTURE
+ * ========================================================================== */
+
+.app-header::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -188,43 +487,53 @@ body.otd-glass-mode .app-header::before {
     backdrop-filter: blur(18px) saturate(160%);
 }
 
-body.otd-glass-mode .column-panel,
-body.otd-glass-mode .column-content,
-body.otd-glass-mode .column-scroller,
-body.otd-glass-mode .column-detail,
-body.otd-glass-mode .column-detail-level-2,
-body.otd-glass-mode .stream-item,
-body.otd-glass-mode .js-stream-item,
-body.otd-glass-mode .tweet-detail-wrapper,
-body.otd-glass-mode .detail-view-inline,
-body.otd-glass-mode .conversation-event,
-body.otd-glass-mode .list-account,
-body.otd-glass-mode .mdl-content,
-body.otd-glass-mode .mdl-inner,
-body.otd-glass-mode .mdl-header,
-body.otd-glass-mode .compose-content,
-body.otd-glass-mode .accounts-drawer,
-body.otd-glass-mode .drawer-content {
+/* Make inner containers transparent so frosted surfaces show through */
+.column-panel,
+.column-content,
+.column-scroller,
+.column-detail,
+.column-detail-level-2,
+.column-background-fill,
+.column-message,
+.column-temp,
+.stream-item,
+.js-stream-item,
+.tweet-detail-wrapper,
+.detail-view-inline,
+.conversation-event,
+.inline-reply,
+.rpl,
+.dm-thread,
+.list-account,
+.account-row,
+.mdl-content,
+.mdl-inner,
+.mdl-header,
+.mdl-column-med,
+.mdl-column-lrg,
+.mdl-column-rhs,
+.compose,
+.compose-content,
+.accounts-drawer,
+.drawer-content,
+.drawer-header,
+.prf-stats,
+.lst-group,
+.lst-launcher,
+.facet-content,
+.column-options .button-tray {
     background-color: transparent !important;
+    background-image: none !important;
 }
 
-body.otd-glass-mode .app-header .tweet-button {
-    box-shadow: 0 6px 18px rgba(29, 161, 242, 0.42) !important;
-}
+/* ==========================================================================
+ * 3. DARK THEME GLASSMORPHISM (html.dark)
+ * ========================================================================== */
 
-body.otd-glass-mode .app-header .column-nav-link.is-selected,
-body.otd-glass-mode .app-header .app-nav-tab.is-selected {
-    border-radius: 10px !important;
-}
-
-/* ===========================
- * DARK THEME GLASSMORPHISM
- * =========================== */
-
-html.dark body.otd-glass-mode,
-html.dark body.otd-glass-mode .application,
-html.dark body.otd-glass-mode .app-content,
-html.dark body.otd-glass-mode .app-columns-container {
+html.dark body,
+html.dark .application,
+html.dark .app-content,
+html.dark .app-columns-container {
     background:
         radial-gradient(circle at 12% 18%, rgba(29, 161, 242, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 88% 72%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
@@ -233,30 +542,31 @@ html.dark body.otd-glass-mode .app-columns-container {
     background-attachment: fixed !important;
 }
 
-html.dark body.otd-glass-mode .app-header::before {
+html.dark .app-header::before {
     background-color: rgba(11, 20, 32, 0.66) !important;
     border-right: 1px solid rgba(255, 255, 255, 0.11) !important;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.32) !important;
 }
 
-html.dark body.otd-glass-mode .app-header .with-nav-border-t {
+html.dark .app-header .with-nav-border-t {
     border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
 }
 
-html.dark body.otd-glass-mode .app-header .column-nav-link.is-selected,
-html.dark body.otd-glass-mode .app-header .app-nav-tab.is-selected {
-    background-color: rgba(29, 161, 242, 0.16) !important;
+html.dark .app-header .column-nav-link.is-selected,
+html.dark .app-header .app-nav-tab.is-selected {
+    background-color: rgba(29, 161, 242, 0.18) !important;
 }
 
-html.dark body.otd-glass-mode .column {
+html.dark .column {
     background-color: rgba(13, 23, 36, 0.48) !important;
     border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
-html.dark body.otd-glass-mode .column-header,
-html.dark body.otd-glass-mode .column-header-temp,
-html.dark body.otd-glass-mode .column-options,
-html.dark body.otd-glass-mode .facet-type {
+html.dark .column-header,
+html.dark .column-header-temp,
+html.dark .column-options,
+html.dark .facet-type,
+html.dark .message-banner {
     background-color: rgba(14, 25, 40, 0.68) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
@@ -264,31 +574,41 @@ html.dark body.otd-glass-mode .facet-type {
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22) !important;
 }
 
-html.dark body.otd-glass-mode .stream-item,
-html.dark body.otd-glass-mode .conversation-event,
-html.dark body.otd-glass-mode .list-item {
+html.dark .stream-item,
+html.dark .conversation-event,
+html.dark .list-item {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
-html.dark body.otd-glass-mode .quoted-tweet {
-    background-color: rgba(255, 255, 255, 0.04) !important;
+html.dark .quoted-tweet,
+html.dark .media-preview-container,
+html.dark .detail-view-inline-text,
+html.dark .med-tray {
+    background-color: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(255, 255, 255, 0.11) !important;
     border-radius: 12px !important;
 }
 
-html.dark body.otd-glass-mode .app-search-fake,
-html.dark body.otd-glass-mode .search-input,
-html.dark body.otd-glass-mode .compose-text-container {
+html.dark .app-search-fake,
+html.dark .search-input,
+html.dark .compose-text-container,
+html.dark .rpl textarea {
     background-color: rgba(255, 255, 255, 0.07) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     color: #f7f9f9 !important;
 }
 
-html.dark body.otd-glass-mode .drawer,
-html.dark body.otd-glass-mode .mdl,
-html.dark body.otd-glass-mode .dropdown-menu,
-html.dark body.otd-glass-mode .popover {
-    background-color: rgba(16, 28, 44, 0.68) !important;
+html.dark .ovl,
+html.dark .ovl-plain {
+    background-color: rgba(5, 10, 18, 0.62) !important;
+}
+
+html.dark .drawer,
+html.dark .mdl,
+html.dark .ovl-block,
+html.dark .dropdown-menu,
+html.dark .popover {
+    background-color: rgba(16, 28, 44, 0.72) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -297,31 +617,31 @@ html.dark body.otd-glass-mode .popover {
     color: #f7f9f9 !important;
 }
 
-html.dark body.otd-glass-mode .dropdown-menu [data-action],
-html.dark body.otd-glass-mode .dropdown-menu .release-notes-item {
+html.dark .dropdown-menu [data-action],
+html.dark .dropdown-menu .release-notes-item {
     color: #f7f9f9 !important;
     padding: 8px 18px !important;
     font-size: 13px !important;
 }
 
-html.dark body.otd-glass-mode .dropdown-menu .non-selectable-item {
+html.dark .dropdown-menu .non-selectable-item {
     color: #8899a6 !important;
     padding: 8px 18px !important;
 }
 
-html.dark body.otd-glass-mode .dropdown-menu .drp-h-divider {
+html.dark .dropdown-menu .drp-h-divider {
     background-color: rgba(255, 255, 255, 0.12) !important;
     margin: 4px 0 !important;
 }
 
-/* ===========================
- * LIGHT THEME GLASSMORPHISM
- * =========================== */
+/* ==========================================================================
+ * 4. LIGHT THEME GLASSMORPHISM (html:not(.dark))
+ * ========================================================================== */
 
-html:not(.dark) body.otd-glass-mode,
-html:not(.dark) body.otd-glass-mode .application,
-html:not(.dark) body.otd-glass-mode .app-content,
-html:not(.dark) body.otd-glass-mode .app-columns-container {
+html:not(.dark) body,
+html:not(.dark) .application,
+html:not(.dark) .app-content,
+html:not(.dark) .app-columns-container {
     background:
         radial-gradient(circle at 15% 15%, rgba(29, 161, 242, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 85% 75%, rgba(125, 211, 252, 0.28) 0%, transparent 48%),
@@ -330,69 +650,81 @@ html:not(.dark) body.otd-glass-mode .app-columns-container {
     background-attachment: fixed !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-header::before {
-    background-color: rgba(242, 247, 253, 0.72) !important;
+html:not(.dark) .app-header::before {
+    background-color: rgba(242, 247, 253, 0.74) !important;
     border-right: 1px solid rgba(15, 20, 25, 0.10) !important;
     box-shadow: 4px 0 20px rgba(15, 20, 25, 0.08) !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-header .app-nav-link,
-html:not(.dark) body.otd-glass-mode .app-header .app-nav-tab,
-html:not(.dark) body.otd-glass-mode .app-header .column-nav-link,
-html:not(.dark) body.otd-glass-mode .app-header .app-search-fake {
+html:not(.dark) .app-header .app-nav-link,
+html:not(.dark) .app-header .app-nav-tab,
+html:not(.dark) .app-header .column-nav-link,
+html:not(.dark) .app-header .app-search-fake {
     color: #1c2938 !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-header .with-nav-border-t {
+html:not(.dark) .app-header .with-nav-border-t {
     border-top: 1px solid rgba(15, 20, 25, 0.10) !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-header .column-nav-link.is-selected,
-html:not(.dark) body.otd-glass-mode .app-header .app-nav-tab.is-selected {
-    background-color: rgba(29, 161, 242, 0.14) !important;
+html:not(.dark) .app-header .column-nav-link.is-selected,
+html:not(.dark) .app-header .app-nav-tab.is-selected {
+    background-color: rgba(29, 161, 242, 0.16) !important;
 }
 
-html:not(.dark) body.otd-glass-mode .column {
+html:not(.dark) .column {
     background-color: rgba(255, 255, 255, 0.56) !important;
     border-right: 1px solid rgba(15, 20, 25, 0.08) !important;
 }
 
-html:not(.dark) body.otd-glass-mode .column-header,
-html:not(.dark) body.otd-glass-mode .column-header-temp,
-html:not(.dark) body.otd-glass-mode .column-options,
-html:not(.dark) body.otd-glass-mode .facet-type {
-    background-color: rgba(255, 255, 255, 0.68) !important;
+html:not(.dark) .column-header,
+html:not(.dark) .column-header-temp,
+html:not(.dark) .column-options,
+html:not(.dark) .facet-type,
+html:not(.dark) .message-banner {
+    background-color: rgba(255, 255, 255, 0.72) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     border-bottom: 1px solid rgba(15, 20, 25, 0.10) !important;
     box-shadow: 0 4px 16px rgba(15, 20, 25, 0.06) !important;
+    color: #0f1419 !important;
 }
 
-html:not(.dark) body.otd-glass-mode .stream-item,
-html:not(.dark) body.otd-glass-mode .conversation-event,
-html:not(.dark) body.otd-glass-mode .list-item {
+html:not(.dark) .stream-item,
+html:not(.dark) .conversation-event,
+html:not(.dark) .list-item {
     border-bottom: 1px solid rgba(15, 20, 25, 0.08) !important;
 }
 
-html:not(.dark) body.otd-glass-mode .quoted-tweet {
-    background-color: rgba(255, 255, 255, 0.48) !important;
+html:not(.dark) .quoted-tweet,
+html:not(.dark) .media-preview-container,
+html:not(.dark) .detail-view-inline-text,
+html:not(.dark) .med-tray {
+    background-color: rgba(255, 255, 255, 0.52) !important;
     border: 1px solid rgba(15, 20, 25, 0.10) !important;
     border-radius: 12px !important;
 }
 
-html:not(.dark) body.otd-glass-mode .app-search-fake,
-html:not(.dark) body.otd-glass-mode .search-input,
-html:not(.dark) body.otd-glass-mode .compose-text-container {
-    background-color: rgba(255, 255, 255, 0.65) !important;
+html:not(.dark) .app-search-fake,
+html:not(.dark) .search-input,
+html:not(.dark) .compose-text-container,
+html:not(.dark) .rpl textarea {
+    background-color: rgba(255, 255, 255, 0.68) !important;
     border: 1px solid rgba(15, 20, 25, 0.12) !important;
     color: #0f1419 !important;
 }
 
-html:not(.dark) body.otd-glass-mode .drawer,
-html:not(.dark) body.otd-glass-mode .mdl,
-html:not(.dark) body.otd-glass-mode .dropdown-menu,
-html:not(.dark) body.otd-glass-mode .popover {
-    background-color: rgba(255, 255, 255, 0.72) !important;
+html:not(.dark) .ovl,
+html:not(.dark) .ovl-plain {
+    background-color: rgba(15, 23, 42, 0.28) !important;
+}
+
+html:not(.dark) .drawer,
+html:not(.dark) .mdl,
+html:not(.dark) .ovl-block,
+html:not(.dark) .dropdown-menu,
+html:not(.dark) .popover {
+    background-color: rgba(255, 255, 255, 0.76) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
     border: 1px solid rgba(15, 20, 25, 0.12) !important;
@@ -401,19 +733,19 @@ html:not(.dark) body.otd-glass-mode .popover {
     color: #0f1419 !important;
 }
 
-html:not(.dark) body.otd-glass-mode .dropdown-menu [data-action],
-html:not(.dark) body.otd-glass-mode .dropdown-menu .release-notes-item {
+html:not(.dark) .dropdown-menu [data-action],
+html:not(.dark) .dropdown-menu .release-notes-item {
     color: #0f1419 !important;
     padding: 8px 18px !important;
     font-size: 13px !important;
 }
 
-html:not(.dark) body.otd-glass-mode .dropdown-menu .non-selectable-item {
+html:not(.dark) .dropdown-menu .non-selectable-item {
     color: #536471 !important;
     padding: 8px 18px !important;
 }
 
-html:not(.dark) body.otd-glass-mode .dropdown-menu .drp-h-divider {
+html:not(.dark) .dropdown-menu .drp-h-divider {
     background-color: rgba(15, 20, 25, 0.10) !important;
     margin: 4px 0 !important;
 }

@@ -30,13 +30,11 @@ Mark each item **PASS**, **PARTIAL**, or **FAIL** and note any visible errors.
 ## 4. Navigation, Columns & Android UI Features
 - [ ] **Sidebar Icons:** Tap Home, Notifications, Messages, Trending — verify **no floating hover flyout** (`3 Messages @...`) sticks over the column.
 - [ ] **Add / Remove / Rearrange Columns:** Add a new column (e.g., Search or Likes), reorder or remove it, and confirm state persists across reload.
-- [ ] **⚙️ Settings Menu:** Open TweetDeck's bottom-left ⚙️ Settings icon and verify all 4 Android items appear at the bottom:
+- [ ] **⚙️ Settings Menu:** Open TweetDeck's bottom-left ⚙️ Settings icon and verify only the 2 Android items appear at the bottom (and that Classic UI and Desktop/Mobile layout toggles are absent):
   - `Reload TweetDeck`
-  - `Switch to Desktop Layout` / `Switch to Mobile Layout`
-  - `Switch to Classic UI` / `Switch to Glass UI`
   - `Sign Out / Reset Session`
-- [ ] **Glass UI / Classic UI Toggle:** Toggle between Glass UI (default ON) and Classic UI; verify frosted headers/sidebar toggle cleanly and persist after restart.
-- [ ] **Desktop / Mobile Layout Toggle:** Switch to Desktop Layout (multi-column) and back to Mobile Layout (single full-width swipe-snap column).
+- [ ] **Permanent Glass UI & Light/Dark Themes:** Open TweetDeck **Settings** and switch between Dark and Light themes; verify consistent Glass UI styling across Home, Notifications, Settings, and the sidebar with no mismatched dark/white patches.
+- [ ] **Permanent Phone Layout & Sidebar Alignment:** Verify single full-width swipe-snap columns and uniform `52px` sidebar icon alignment at top, middle, and bottom scroll positions on Home and Notifications.
 - [ ] **External Links:** Tap a `t.co` or external web link in a tweet; verify it opens in Chrome Custom Tabs without losing TweetDeck state.
 - [ ] **Back Button:** Open a modal/drawer/tweet detail and press Android Back; verify it closes the overlay before exiting the app.
 - [ ] **Sign Out / Reset Session:** *(Optional, test last)* Tap **Sign Out / Reset Session** in ⚙️ Settings and verify cookies/storage clear and return to X login.

@@ -6,22 +6,6 @@
         return window.OtdAndroidBridge || null;
     }
 
-    function isDesktop() {
-        var b = getBridge();
-        if (b && typeof b.isDesktopMode === "function") {
-            try { return !!b.isDesktopMode(); } catch (_) {}
-        }
-        return !!(document.body && document.body.classList.contains("otd-desktop-mode"));
-    }
-
-    function isGlass() {
-        var b = getBridge();
-        if (b && typeof b.isGlassMode === "function") {
-            try { return !!b.isGlassMode(); } catch (_) {}
-        }
-        return !!(document.body && document.body.classList.contains("otd-glass-mode"));
-    }
-
     function closeDropdown(menu) {
         if (menu && menu.parentNode) {
             menu.parentNode.removeChild(menu);
@@ -79,18 +63,6 @@
             var b = getBridge();
             if (b && typeof b.reloadApp === "function") b.reloadApp();
             else window.location.reload();
-        }));
-
-        ul.appendChild(makeItem("otd-toggle-layout", isDesktop() ? "Switch to Mobile Layout" : "Switch to Desktop Layout", function () {
-            closeDropdown(menu);
-            var b = getBridge();
-            if (b && typeof b.toggleLayoutMode === "function") b.toggleLayoutMode();
-        }));
-
-        ul.appendChild(makeItem("otd-toggle-glass", isGlass() ? "Switch to Classic UI" : "Switch to Glass UI", function () {
-            closeDropdown(menu);
-            var b = getBridge();
-            if (b && typeof b.toggleGlassMode === "function") b.toggleGlassMode();
         }));
 
         var signOutDivider = document.createElement("li");
