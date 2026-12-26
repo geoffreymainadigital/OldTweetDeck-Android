@@ -163,6 +163,41 @@ html:not(.dark) .app-header .app-header-inner {
     float: none !important;
 }
 
+/* Full-width Search input inside the Search popover (overrides 52px sidebar parent width) */
+.js-search-in-popover .app-search-form,
+.app-search-in-popover .app-search-form,
+.app-search .js-search-form,
+.app-search-form {
+    width: calc(100vw - 76px) !important;
+    max-width: calc(100vw - 76px) !important;
+    box-sizing: border-box !important;
+}
+
+.js-search-in-popover .search-input-control,
+.app-search-in-popover .search-input-control,
+.search-input-control {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.app-search-input,
+.js-app-search-input,
+.is-condensed .app-search-input,
+.is-condensed .js-app-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 40px !important;
+    box-sizing: border-box !important;
+}
+
+.search-input-perform-search {
+    right: 10px !important;
+    left: auto !important;
+}
+
 /* Column navigator & bottom app navigator — uniform 52px rail */
 .app-header .column-navigator {
     position: absolute !important;
