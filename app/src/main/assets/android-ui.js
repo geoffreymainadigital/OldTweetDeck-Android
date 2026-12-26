@@ -329,6 +329,13 @@
         }, 18000);
     }
 
+    function persistThemePreference() {
+        try {
+            var isDark = document.documentElement && document.documentElement.classList.contains("dark");
+            localStorage.setItem("otd_last_theme", isDark ? "dark" : "light");
+        } catch (_) {}
+    }
+
     function hideStartupIfReady() {
         var app = document.querySelector(".js-app");
         var loading = document.querySelector(".js-app-loading");
@@ -336,11 +343,13 @@
             loading.style.display = "none";
             loading.style.pointerEvents = "none";
             loading.classList.add("is-hidden");
+            persistThemePreference();
         }
     }
 
     function scanDom() {
         hideStartupIfReady();
+        persistThemePreference();
         var menus = document.querySelectorAll(".dropdown-menu");
         for (var i = 0; i < menus.length; i++) {
             injectIntoSettingsDropdown(menus[i]);

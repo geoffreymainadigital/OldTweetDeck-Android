@@ -163,6 +163,10 @@ class MainActivity : AppCompatActivity() {
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                if (OtdUrlRouter.isTweetDeckMainFrameRequest(currentMainUrl)) {
+                    progressBar.visibility = View.GONE
+                    return
+                }
                 if (newProgress < 100) {
                     progressBar.visibility = View.VISIBLE
                     progressBar.progress = newProgress
