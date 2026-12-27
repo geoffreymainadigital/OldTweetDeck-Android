@@ -2516,20 +2516,39 @@ const proxyRoutes = [
             return xhr.responseText.replaceAll("\\/\\/ton.twitter.com\\/1.1", "\\/\\/ton.x.com\\/i");
         }
     },
-    // Inbox
+    // Inbox polling (X retired /1.1/dm/user_updates.json with HTTP 404 code 34;
+    // route to supported /i/api/1.1/dm/inbox_initial_state.json and map to user_events)
     {
         path: "/1.1/dm/user_updates.json",
         method: "GET",
+        beforeRequest: (xhr) => {
+            try {
+                let url = new URL(xhr.modUrl);
+                url.searchParams.delete("cursor");
+                xhr.modUrl = `https://${location.hostname}/i/api/1.1/dm/inbox_initial_state.json${url.search}`;
+            } catch (_) {
+                xhr.modUrl = `https://${location.hostname}/i/api/1.1/dm/inbox_initial_state.json?nsfw_filtering_enabled=false&include_groups=true&cards_platform=Web-12`;
+            }
+        },
         afterRequest: (xhr) => {
             try {
                 window.__OTD_DM_STATUS__ = {
-                    endpoint: "/1.1/dm/user_updates.json",
+                    endpoint: "/i/api/1.1/dm/inbox_initial_state.json",
                     status: xhr.status,
                     length: xhr.responseText ? xhr.responseText.length : 0,
                     ts: Date.now()
                 };
             } catch (_) {}
-            return xhr.responseText.replaceAll("\\/\\/ton.twitter.com\\/1.1", "\\/\\/ton.x.com\\/i");
+            let text = xhr.responseText ? xhr.responseText.replaceAll("\\/\\/ton.twitter.com\\/1.1", "\\/\\/ton.x.com\\/i") : "";
+            if (xhr.status === 200 && text) {
+                try {
+                    let parsed = JSON.parse(text);
+                    if (parsed && parsed.inbox_initial_state) {
+                        return JSON.stringify({ user_events: parsed.inbox_initial_state });
+                    }
+                } catch (_) {}
+            }
+            return text;
         }
     },
     // Translating tweets

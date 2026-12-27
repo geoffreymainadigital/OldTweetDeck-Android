@@ -20,7 +20,7 @@ Native Android WebView wrapper providing access to the classic **OldTweetDeck** 
 
 1. **Local Challenge Solver (`challenge.js` + `solver.html`):** The challenge solver runs locally via `https://x.com/__otd_assets__/solver.html` (no external third-party solver host required), but it still depends on X's web challenge script format.
 2. **Upstream X API Changes:** Assets are bundled in the APK (`app/src/main/assets/`). When X rotates GraphQL hashes or challenge code, assets must be refreshed from upstream OldTweetDeck and rebuilt.
-3. **X API Constraints & Messages Polling:** Private likes and retired legacy Activity APIs are unavailable on X’s backend. Initial Direct Messages inbox conversations load, but X's background DM polling endpoint (`GET /1.1/dm/user_updates.json`) returns `HTTP 404` (upstream X API limitation); a 12-second stuck-loading safeguard with a Retry action is included. Multi-account cookie mirroring to `.twitter.com` is not implemented.
+3. **X API Constraints:** Private likes and retired legacy Activity APIs are unavailable on X’s backend. Direct Messages inbox loading and background polling are routed through X's `/i/api/1.1/dm/inbox_initial_state.json` endpoint (replacing the retired `/1.1/dm/user_updates.json` endpoint), with a 12-second stuck-loading Retry safeguard. Multi-account cookie mirroring to `.twitter.com` is not implemented.
 4. **Unofficial Port:** This is an unofficial Android wrapper based on [dimdenGD/OldTweetDeck](https://github.com/dimdenGD/OldTweetDeck) and is not affiliated with or endorsed by X Corp.
 
 ---
