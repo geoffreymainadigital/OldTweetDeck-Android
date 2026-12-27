@@ -28,6 +28,20 @@
 
 ---
 
+## App Preview (AI-Generated Mockups)
+
+> *These AI-generated mockups are illustrative representations of the OldTweetDeck Android interface. They are not actual application screenshots.*
+
+<p align="center">
+  <img src="docs/screenshots/overview.png" width="100%" alt="OldTweetDeck Android Promotional Overview (AI Mockup)" />
+</p>
+
+| Home Timeline (Dark) | Home Timeline (Light) | Settings & About (Dark) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/timeline-dark.png" width="240" alt="Home Timeline Dark Theme (AI Mockup)" /> | <img src="docs/screenshots/timeline-light.png" width="240" alt="Home Timeline Light Theme (AI Mockup)" /> | <img src="docs/screenshots/about.png" width="240" alt="Settings and About Page (AI Mockup)" /> |
+
+---
+
 ## Download
 
 - **Latest Production Release:** [`v4.4.1-mobile.3`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.3) (`versionCode = 5`, package `com.oltd.android`)
