@@ -121,19 +121,24 @@
                     '<div class="otd-about-hero-text">' +
                         '<h3>OldTweetDeck Android</h3>' +
                         '<p>Version ' + info.versionName + '</p>' +
-                        '<p>Classic TweetDeck experience, tailored for Android phones with Glass UI.</p>' +
                     '</div>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
-                    '<h4>About the Application</h4>' +
-                    '<p>OldTweetDeck Android is a phone-first Android WebView wrapper that brings the classic OldTweetDeck column interface to mobile, with permanent Glass UI, Light and Dark themes, Chrome Custom Tabs for outbound links, and media upload/download support.</p>' +
+                    '<h4>About</h4>' +
+                    '<p>OldTweetDeck Android brings the classic TweetDeck column experience to Android phones, with customizable columns, Dark and Light Themes, and integrated media support.</p>' +
                     '<p>This is an unofficial client and is not affiliated with or endorsed by X Corp.</p>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
+                    '<h4>Support OldTweetDeck Android</h4>' +
+                    '<p>Enjoying OldTweetDeck Android? Support its continued development.</p>' +
+                    '<p><a class="otd-kofi-link" href="https://ko-fi.com/gmdke" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></p>' +
+                '</div>' +
+
+                '<div class="otd-about-card">' +
                     '<h4>Privacy &amp; Session Data</h4>' +
-                    '<p>Your X login session, cookies, and column preferences are stored locally on this device inside Android WebView. Device backup extraction is disabled, invalid SSL certificates are rejected, and this app does not collect third-party analytics or telemetry.</p>' +
+                    '<p>Your X login session, cookies, and column preferences are stored locally on this device. Device backup extraction is disabled, invalid SSL certificates are rejected, and this app does not collect analytics or telemetry.</p>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
@@ -154,16 +159,81 @@
 
                 '<div class="otd-about-card">' +
                     '<h4>Releases &amp; Feedback</h4>' +
-                    '<p>View upstream OldTweetDeck release notes and updates:</p>' +
                     '<p><a href="https://github.com/dimdenGD/OldTweetDeck/releases" target="_blank" rel="noopener noreferrer">Open OldTweetDeck Release Page</a></p>' +
-                    '<p>Report Android wrapper issues on GitHub:</p>' +
                     '<p><a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/issues" target="_blank" rel="noopener noreferrer">OldTweetDeck Android Issue Tracker</a></p>' +
                 '</div>' +
             '</div>';
     }
 
+    function cleanGeneralSettings(modal) {
+        if (!modal) return;
+        var pane = modal.querySelector(".mdl-column-lrg") || modal.querySelector(".mdl-col-settings");
+        if (!pane) return;
+
+        // 1. Clean up OldTweetDeck-suffixed checkbox labels (walk all text nodes inside pane)
+        var walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT, null, false);
+        var textNode;
+        while ((textNode = walker.nextNode())) {
+            var val = textNode.nodeValue || "";
+            if (val.indexOf("Enable tweet auto expand") !== -1) {
+                textNode.nodeValue = val.replace(/Enable tweet auto expand\s*\(OldTweetDeck\)/i, "Automatically expand tweets");
+            } else if (val.indexOf("Show all replies in home column") !== -1) {
+                textNode.nodeValue = val.replace(/Show all replies in home column\s*\(OldTweetDeck\)/i, "Show all replies in Home column");
+            }
+        }
+
+        // 2. Hide inherited web-client attribution & web version footer (never hide ancestors containing inputs/forms)
+        var candidates = pane.querySelectorAll("p, div, span");
+        for (var c = 0; c < candidates.length; c++) {
+            var el = candidates[c];
+            if (el.querySelector("input, form, fieldset, label")) continue;
+            var t = (el.textContent || "").trim();
+            if (t.indexOf("Using OldTweetDeck by dimden") !== -1 || t.indexOf("oldtweetdeck (web)") !== -1) {
+                el.style.display = "none";
+            }
+        }
+
+        // 3. Move Import state / Export state into a collapsible Configuration Backup section
+        if (!pane.querySelector(".otd-advanced-backup")) {
+            var buttons = pane.querySelectorAll("button, a.btn, input[type='button']");
+            var importBtn = null;
+            var exportBtn = null;
+            for (var b = 0; b < buttons.length; b++) {
+                var bt = (buttons[b].textContent || buttons[b].value || "").trim().toLowerCase();
+                if (bt === "import state") importBtn = buttons[b];
+                if (bt === "export state") exportBtn = buttons[b];
+            }
+            if (importBtn || exportBtn) {
+                var details = document.createElement("details");
+                details.className = "otd-advanced-backup";
+                var summary = document.createElement("summary");
+                summary.textContent = "Configuration Backup";
+                details.appendChild(summary);
+                var btnRow = document.createElement("div");
+                btnRow.className = "otd-backup-actions";
+                if (importBtn) btnRow.appendChild(importBtn);
+                if (exportBtn) btnRow.appendChild(exportBtn);
+                details.appendChild(btnRow);
+                pane.appendChild(details);
+            }
+        }
+
+        // 4. Add compact Support OldTweetDeck Android section at bottom of General Settings
+        if (!pane.querySelector(".otd-general-support") && pane.querySelector('input[name="theme"]')) {
+            var support = document.createElement("div");
+            support.className = "otd-general-support";
+            support.innerHTML = '' +
+                '<div class="otd-general-support-title">Support OldTweetDeck Android</div>' +
+                '<div class="otd-general-support-msg">Enjoying OldTweetDeck Android? Support its continued development.</div>' +
+                '<a class="otd-kofi-link" href="https://ko-fi.com/gmdke" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>';
+            pane.appendChild(support);
+        }
+    }
+
     function enhanceSettingsModal(modal) {
-        if (!modal || modal.querySelector(".otd-settings-about-tab")) return;
+        if (!modal) return;
+        cleanGeneralSettings(modal);
+        if (modal.querySelector(".otd-settings-about-tab")) return;
         var tabList = modal.querySelector(".mdl-column-sml .lst-group");
         var contentPane = modal.querySelector(".mdl-column-lrg") || modal.querySelector(".mdl-col-settings");
         var header = modal.querySelector(".mdl-header");

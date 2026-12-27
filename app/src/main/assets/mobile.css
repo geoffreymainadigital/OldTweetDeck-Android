@@ -769,6 +769,67 @@ html:not(.dark) .otd-about-card {
     color: #0f172a;
 }
 
+/* General Settings: collapsible Configuration Backup & compact Support section */
+.otd-advanced-backup {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.otd-advanced-backup summary {
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.otd-backup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.otd-general-support {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.otd-general-support-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.otd-general-support-msg {
+    opacity: 0.85;
+    margin-bottom: 8px;
+}
+
+.otd-kofi-link {
+    display: inline-block;
+    color: #1da1f2 !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+html.dark .otd-advanced-backup,
+html.dark .otd-general-support {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e6eef7;
+}
+
+html:not(.dark) .otd-advanced-backup,
+html:not(.dark) .otd-general-support {
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: #0f172a;
+}
+
 /* ==========================================================================
  * LIGHT THEME COMPOSER CONTRAST
  * ========================================================================== */
