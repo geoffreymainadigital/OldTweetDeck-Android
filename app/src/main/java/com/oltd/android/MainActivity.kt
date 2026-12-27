@@ -50,9 +50,13 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var assetServer: OtdAssetServer
 
-    // Modern desktop Chrome user-agent so X serves the desktop web stack
+    // Modern desktop Chrome user-agent for authenticated TweetDeck sessions
     private val desktopUserAgent =
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+
+    // Genuine Android Chrome-compatible user-agent derived from the system WebView for X login flows,
+    // avoiding desktop-Linux UA vs Android Client-Hints mismatches that trigger X login rate-limits.
+    private lateinit var authUserAgent: String
 
     @Volatile
     private var mainFrameError = false
@@ -139,7 +143,13 @@ class MainActivity : AppCompatActivity() {
         settings.domStorageEnabled = true
         settings.loadWithOverviewMode = true
         settings.useWideViewPort = true
-        settings.userAgentString = desktopUserAgent
+        authUserAgent = WebSettings.getDefaultUserAgent(this)
+            .replace("; wv)", ")")
+            .replace("Version/4.0 ", "")
+        val initialHasAuth = OtdUrlRouter.hasAuthTokenCookie(
+            CookieManager.getInstance().getCookie("https://x.com")
+        )
+        settings.userAgentString = if (initialHasAuth) desktopUserAgent else authUserAgent
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         settings.mediaPlaybackRequiresUserGesture = false
         settings.allowFileAccess = false
@@ -337,6 +347,7 @@ class MainActivity : AppCompatActivity() {
                     if (OtdUrlRouter.hasAuthTokenCookie(cookies)) {
                         if (BuildConfig.DEBUG) Log.d(TAG, "SPA login complete -> redirecting to TweetDeck")
                         servedOtdShell = false
+                        webView.settings.userAgentString = desktopUserAgent
                         cookieManager.flush()
                         webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
                     }
@@ -359,19 +370,25 @@ class MainActivity : AppCompatActivity() {
                 when {
                     OtdUrlRouter.isTweetDeckUrl(url) -> {
                         if (!hasAuth) {
+                            webView.settings.userAgentString = authUserAgent
                             webView.loadUrl(OtdUrlRouter.LOGIN_URL)
                             return
                         }
                         if (!servedOtdShell) {
+                            webView.settings.userAgentString = desktopUserAgent
                             webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
                             return
                         }
                     }
                     OtdUrlRouter.isAuthFlowUrl(url) -> {
                         servedOtdShell = false
+                        if (webView.settings.userAgentString != authUserAgent) {
+                            webView.settings.userAgentString = authUserAgent
+                        }
                     }
                     OtdUrlRouter.isPostLoginHomeUrl(url) && hasAuth -> {
                         if (!servedOtdShell) {
+                            webView.settings.userAgentString = desktopUserAgent
                             webView.loadUrl(OtdUrlRouter.TARGET_TWEETDECK_URL)
                         }
                     }

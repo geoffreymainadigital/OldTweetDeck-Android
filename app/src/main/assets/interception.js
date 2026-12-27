@@ -18,19 +18,21 @@ if(localStorage.OTDverifiedUser) {
         verifiedUser = null;
     }
 }
-let feeds;
-if(localStorage.OTDfeeds) {
+let feeds = {};
+if(localStorage.OTDfeeds && localStorage.OTDfeeds !== "undefined") {
     try {
-        feeds = JSON.parse(localStorage.OTDfeeds);
+        const parsedFeeds = JSON.parse(localStorage.OTDfeeds);
+        feeds = (parsedFeeds && typeof parsedFeeds === "object") ? parsedFeeds : {};
     } catch(e) {
         console.warn(`Error parsing OTDfeeds.`, e);
         feeds = {};
     }
 }
-let columns;
-if(localStorage.OTDcolumns) {
+let columns = {};
+if(localStorage.OTDcolumns && localStorage.OTDcolumns !== "undefined") {
     try {
-        columns = JSON.parse(localStorage.OTDcolumns);
+        const parsedColumns = JSON.parse(localStorage.OTDcolumns);
+        columns = (parsedColumns && typeof parsedColumns === "object") ? parsedColumns : {};
     } catch(e) {
         console.warn(`Error parsing OTDcolumns.`, e);
         columns = {};
@@ -97,7 +99,19 @@ function importState() {
 }
 
 function cleanUp() {
-    let ids = localStorage.OTDcolumnIds ? JSON.parse(localStorage.OTDcolumnIds) : [];
+    if(!columns || typeof columns !== "object") {
+        columns = {};
+    }
+    if(!feeds || typeof feeds !== "object") {
+        feeds = {};
+    }
+    let ids = [];
+    if(localStorage.OTDcolumnIds && localStorage.OTDcolumnIds !== "undefined") {
+        try {
+            const parsedIds = JSON.parse(localStorage.OTDcolumnIds);
+            if(Array.isArray(parsedIds)) ids = parsedIds;
+        } catch(_) {}
+    }
     for(let columnId in columns) {
         if(!ids.includes(columnId)) {
             delete columns[columnId];

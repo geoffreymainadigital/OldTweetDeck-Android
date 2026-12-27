@@ -36663,7 +36663,7 @@ document.body.addEventListener("click", function (e) {
                         ? new C.default(e)
                         : new TD.vo.Column(e, t);
                 }),
-                (P.addColumnToUI = function (t) {
+                (P.addColumnToUI = function (t, r) {
                     var i,
                         n = t.model.getKey();
                     return (
@@ -36673,7 +36673,7 @@ document.body.addEventListener("click", function (e) {
                         e.columnController.manage(t.model),
                         (i = e.clientController.client.appendColumn(n)),
                         U(),
-                        (0, l.default)(P.showColumn, n),
+                        r || (0, l.default)(P.showColumn, n),
                         TD.controller.stats.addColumn(_.default.getColumnType(t)),
                         i
                     );
@@ -36773,7 +36773,7 @@ document.body.addEventListener("click", function (e) {
                                 service: "trends" === t ? "tweetdeck" : e.getType(),
                                 accountKey: e.getKey(),
                             });
-                            P.addColumnToUI(i);
+                            P.addColumnToUI(i, "home" !== t);
                         });
                 }),
                 (P.reMapDisplayOrder = function (e) {
