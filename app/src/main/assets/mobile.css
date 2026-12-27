@@ -266,6 +266,18 @@ html:not(.dark) .app-header .app-header-inner {
     float: none !important;
 }
 
+/* Keep exactly ONE Add Column (+) button (pinned in .app-navigator); hide the duplicate inside .column-nav-list */
+.app-header .js-header-add-column,
+.app-header a.app-nav-link.js-header-add-column,
+.app-header a.app-nav-link.js-header-add-column:not(.is-hidden) {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+.app-header a.app-nav-link.js-app-add-column {
+    display: flex !important;
+}
+
 .app-header .app-nav-link .obj-left,
 .app-header .app-nav-tab .obj-left {
     float: none !important;
