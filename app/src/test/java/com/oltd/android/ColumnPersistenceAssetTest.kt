@@ -42,4 +42,15 @@ class ColumnPersistenceAssetTest {
         assertTrue(js.contains("r || (0, l.default)(P.showColumn, n)"))
         assertTrue(js.contains("""P.addColumnToUI(i, "home" !== t);"""))
     }
+
+    @Test
+    fun aboutPageLinksPublicSourceCodeAndIssueTracker() {
+        val js = readAsset("android-ui.js")
+        assertFalse(js.contains("Private repository"))
+        assertTrue(js.contains("https://github.com/geoffreymainadigital/OldTweetDeck-Android"))
+        assertTrue(js.contains("github.com/geoffreymainadigital/OldTweetDeck-Android"))
+        assertTrue(js.contains("https://github.com/geoffreymainadigital/OldTweetDeck-Android/issues"))
+        assertTrue(js.contains("Report a Bug"))
+        assertTrue(js.contains("Report issues or request improvements"))
+    }
 }

@@ -13,8 +13,8 @@ android {
         applicationId = "com.oltd.android"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "4.4.1-mobile.2"
+        versionCode = 5
+        versionName = "4.4.1-mobile.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

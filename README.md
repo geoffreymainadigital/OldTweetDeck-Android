@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="96" height="96" alt="OldTweetDeck Android" />
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" height="96" alt="OldTweetDeck Android" />
 </p>
 
 <h1 align="center">OldTweetDeck Android</h1>
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.2">
-    <img src="https://img.shields.io/badge/Release-v4.4.1--mobile.2-1D9BF0?style=flat-square" alt="Latest Release v4.4.1-mobile.2" />
+  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.3">
+    <img src="https://img.shields.io/badge/Release-v4.4.1--mobile.3-1D9BF0?style=flat-square" alt="Latest Release v4.4.1-mobile.3" />
   </a>
   <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
   <a href="LICENSE">
@@ -19,33 +19,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.2/app-release.apk"><strong>Download APK (v4.4.1-mobile.2)</strong></a>
+  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.3/app-release.apk"><strong>Download APK (v4.4.1-mobile.3)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.2">Release Notes</a>
+  <a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.3">Release Notes</a>
   &nbsp;·&nbsp;
   <a href="https://ko-fi.com/gmdke">Buy Me a Coffee</a>
 </p>
 
 ---
 
-## Screenshots
-
-Captured on a Samsung Galaxy A25 (`SM-A256E`):
-
-| Home Timeline (Dark) | Sidebar & Columns (Light) | Add Column (Dark) |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/home-dark.png" width="240" alt="Home Timeline in Dark Theme" /> | <img src="docs/screenshots/followers-light.png" width="240" alt="Sidebar and Column in Light Theme" /> | <img src="docs/screenshots/add-column-dark.png" width="240" alt="Add Column Modal in Dark Theme" /> |
-
----
-
 ## Download
 
-- **Latest Production Release:** [`v4.4.1-mobile.2`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.2) (`versionCode = 4`, package `com.oltd.android`)
-- **Direct APK Download:** [`app-release.apk`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.2/app-release.apk)
-- **SHA-256:** `45CB65444CABD2A0B36BFBE286F6BB5A1FC16B786023A1F7304307860299916D`
+- **Latest Production Release:** [`v4.4.1-mobile.3`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/tag/v4.4.1-mobile.3) (`versionCode = 5`, package `com.oltd.android`)
+- **Direct APK Download:** [`app-release.apk`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.3/app-release.apk)
+- **SHA-256:** `61FDADC3ED5878CDCA1C921A35123A507E03EAB0A09A8D77E5B5770A35CD20F2`
 - **Requirements:** Android 8.0 Oreo (API 26) or newer (Target SDK 34).
 
-Existing `v4.4.1-mobile.1` users can install `v4.4.1-mobile.2` directly as an in-place upgrade.
+Existing `v4.4.1-mobile.1` and `v4.4.1-mobile.2` users can install `v4.4.1-mobile.3` directly as an in-place upgrade.
 
 ---
 
@@ -62,7 +52,7 @@ Existing `v4.4.1-mobile.1` users can install `v4.4.1-mobile.2` directly as an in
 
 ## Installation
 
-1. Download [`app-release.apk`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.2/app-release.apk) on your Android phone.
+1. Download [`app-release.apk`](https://github.com/geoffreymainadigital/OldTweetDeck-Android/releases/download/v4.4.1-mobile.3/app-release.apk) on your Android phone.
 2. If Android prompts you, allow installing unknown apps from your browser or file manager.
 3. Open the downloaded APK and tap **Install**.
 4. Launch **OldTweetDeck** and sign in using your X username, password, and **Authenticator app 6-digit 2FA** code (if two-factor authentication is enabled on your account).

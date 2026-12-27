@@ -141,12 +141,20 @@
 
                 '<div class="otd-about-section-label">Project &amp; Credits</div>' +
                 '<div class="otd-about-group">' +
-                    '<div class="otd-about-row-item otd-about-row-static">' +
+                    '<a class="otd-about-row-item" href="https://github.com/geoffreymainadigital/OldTweetDeck-Android" target="_blank" rel="noopener noreferrer">' +
                         '<div>' +
                             '<div class="otd-about-row-title">Source Code</div>' +
-                            '<div class="otd-about-row-sub">Private repository (not yet public)</div>' +
+                            '<div class="otd-about-row-sub">github.com/geoffreymainadigital/OldTweetDeck-Android</div>' +
                         '</div>' +
-                    '</div>' +
+                        '<span class="otd-about-chevron" aria-hidden="true">›</span>' +
+                    '</a>' +
+                    '<a class="otd-about-row-item" href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/issues" target="_blank" rel="noopener noreferrer">' +
+                        '<div>' +
+                            '<div class="otd-about-row-title">Report a Bug</div>' +
+                            '<div class="otd-about-row-sub">Report issues or request improvements</div>' +
+                        '</div>' +
+                        '<span class="otd-about-chevron" aria-hidden="true">›</span>' +
+                    '</a>' +
                     '<a class="otd-about-row-item" href="https://github.com/dimdenGD/OldTweetDeck" target="_blank" rel="noopener noreferrer">' +
                         '<div>' +
                             '<div class="otd-about-row-title">Original Project</div>' +
