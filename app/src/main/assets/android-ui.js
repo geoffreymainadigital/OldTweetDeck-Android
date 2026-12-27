@@ -120,33 +120,26 @@
                     '</div>' +
                     '<div class="otd-about-hero-text">' +
                         '<h3>OldTweetDeck Android</h3>' +
+                        '<p>Version ' + info.versionName + '</p>' +
                         '<p>Classic TweetDeck experience, tailored for Android phones with Glass UI.</p>' +
                     '</div>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
-                    '<h4>Build Information</h4>' +
-                    '<div class="otd-about-row"><span>Version</span><strong>' + info.versionName + '</strong></div>' +
-                    '<div class="otd-about-row"><span>Version Code</span><strong>' + info.versionCode + '</strong></div>' +
-                    '<div class="otd-about-row"><span>Build Type</span><strong>' + info.buildType + '</strong></div>' +
-                    '<div class="otd-about-row"><span>Package</span><strong>' + info.applicationId + '</strong></div>' +
+                    '<h4>About the Application</h4>' +
+                    '<p>OldTweetDeck Android is a phone-first Android WebView wrapper that brings the classic OldTweetDeck column interface to mobile, with permanent Glass UI, Light and Dark themes, Chrome Custom Tabs for outbound links, and media upload/download support.</p>' +
+                    '<p>This is an unofficial client and is not affiliated with or endorsed by X Corp.</p>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
-                    '<h4>About the Application</h4>' +
-                    '<p>OldTweetDeck Android is a phone-first native Android WebView wrapper that restores the classic OldTweetDeck column interface on X, with permanent Glass UI, Light and Dark themes, Chrome Custom Tabs for outbound links, and media upload/download support.</p>' +
-                    '<p>This is an unofficial client and is not affiliated with or endorsed by X Corp.</p>' +
+                    '<h4>Privacy &amp; Session Data</h4>' +
+                    '<p>Your X login session, cookies, and column preferences are stored locally on this device inside Android WebView. Device backup extraction is disabled, invalid SSL certificates are rejected, and this app does not collect third-party analytics or telemetry.</p>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +
                     '<h4>Credits &amp; Acknowledgements</h4>' +
                     '<p>Built on the upstream <strong>OldTweetDeck</strong> project created and maintained by <strong>dimdenGD</strong>.</p>' +
                     '<p><a href="https://github.com/dimdenGD/OldTweetDeck" target="_blank" rel="noopener noreferrer">github.com/dimdenGD/OldTweetDeck</a></p>' +
-                '</div>' +
-
-                '<div class="otd-about-card">' +
-                    '<h4>Privacy &amp; Session Data</h4>' +
-                    '<p>Your X login session, cookies, and column preferences are stored locally inside Android WebView on this device. Cloud and ADB backup extraction is disabled (<code>allowBackup=false</code>), invalid SSL certificates are rejected, and no third-party analytics or telemetry are collected by this app.</p>' +
                 '</div>' +
 
                 '<div class="otd-about-card">' +

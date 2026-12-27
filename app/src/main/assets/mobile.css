@@ -198,16 +198,28 @@ html:not(.dark) .app-header .app-header-inner {
     left: auto !important;
 }
 
-/* Column navigator & bottom app navigator — uniform 52px rail */
+/* Column navigator & bottom app navigator — uniform 52px scrollable rail (prevents overlap with many columns) */
 .app-header .column-navigator {
     position: absolute !important;
     top: 102px !important;
-    bottom: 236px !important;
+    bottom: 256px !important;
     left: 0 !important;
     right: 0 !important;
     width: 52px !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 0 8px 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+.app-header .column-navigator::-webkit-scrollbar {
+    display: none !important;
 }
 
 .app-header .attach-compose-buttons:not(:empty) ~ .column-navigator {
@@ -215,9 +227,19 @@ html:not(.dark) .app-header .app-header-inner {
 }
 
 .app-header .column-nav-list {
+    position: static !important;
+    flex: 0 0 auto !important;
     width: 52px !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+}
+
+.app-header .js-add-column,
+.app-header a[data-action="add-column"] {
+    position: static !important;
+    flex: 0 0 auto !important;
+    margin: 4px auto 8px auto !important;
 }
 
 .app-header .column-nav-item {
@@ -609,6 +631,40 @@ html.dark .settings-modal .otd-about-container {
 html:not(.dark) .settings-modal .mdl-col-settings,
 html:not(.dark) .settings-modal .otd-about-container {
     border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Dedicated non-overlapping Settings footer for Done button across all tabs */
+.settings-modal .mdl-footer,
+.settings-modal .mdl-inner > footer,
+.settings-modal .js-modal-inner > footer {
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 3 !important;
+}
+
+html.dark .settings-modal .mdl-footer,
+html.dark .settings-modal .mdl-inner > footer {
+    background: rgba(13, 25, 38, 0.92) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html:not(.dark) .settings-modal .mdl-footer,
+html:not(.dark) .settings-modal .mdl-inner > footer {
+    background: rgba(240, 246, 252, 0.94) !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+.settings-modal .mdl-footer .btn,
+.settings-modal .mdl-footer button {
+    position: static !important;
+    margin: 0 !important;
 }
 
 /* About OldTweetDeck cards */
