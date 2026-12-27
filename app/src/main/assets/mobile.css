@@ -278,19 +278,36 @@ html:not(.dark) .app-header .app-header-inner {
 
 .app-header a.app-nav-link.js-app-add-column {
     display: flex !important;
-    width: 36px !important;
-    height: 36px !important;
-    margin: 2px auto 10px auto !important;
-    border-radius: 50% !important;
-    background: rgba(29, 155, 240, 0.14) !important;
-    border: 1px solid rgba(29, 155, 240, 0.28) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 2px auto 6px auto !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: rgba(231, 233, 234, 0.85) !important;
 }
 
-html:not(.dark) .app-header a.app-nav-link.js-app-add-column {
-    background: rgba(29, 155, 240, 0.10) !important;
-    border: 1px solid rgba(29, 155, 240, 0.26) !important;
+.app-header a.app-nav-link.js-app-add-column .icon {
+    color: rgba(231, 233, 234, 0.85) !important;
+}
+
+.app-header a.app-nav-link.js-app-add-column:active {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+html:not(.dark) .app-header a.app-nav-link.js-app-add-column,
+html:not(.dark) .app-header a.app-nav-link.js-app-add-column .icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: rgba(15, 20, 25, 0.82) !important;
+}
+
+html:not(.dark) .app-header a.app-nav-link.js-app-add-column:active {
+    background: rgba(15, 20, 25, 0.08) !important;
 }
 
 .app-header .app-nav-link .obj-left,
@@ -362,7 +379,21 @@ html:not(.dark) .app-header .app-navigator {
     box-sizing: border-box !important;
 }
 
-.app-header .js-account-summary .obj-left,
+.app-header .js-account-summary > a,
+.app-header .js-account-summary .nav-user-info {
+    width: 52px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+.app-header .js-account-summary .hide-condensed {
+    display: none !important;
+}
+
 .app-header .js-account-summary .account-link,
 .app-header .js-account-summary .item-img {
     float: none !important;
@@ -377,11 +408,13 @@ html:not(.dark) .app-header .app-navigator {
 
 .app-header .js-account-summary .tweet-avatar,
 .app-header .js-account-summary img.avatar {
+    float: none !important;
+    position: static !important;
     width: 32px !important;
     height: 32px !important;
     min-width: 32px !important;
     min-height: 32px !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 0 !important;
     border-radius: 50% !important;
     object-fit: cover !important;
