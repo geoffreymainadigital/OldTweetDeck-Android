@@ -114,7 +114,7 @@
             '<div class="otd-about-panel">' +
                 '<div class="otd-about-hero">' +
                     '<div class="otd-about-logo" aria-hidden="true">' +
-                        '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">' +
+                        '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">' +
                             '<path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>' +
                         '</svg>' +
                     '</div>' +
@@ -124,43 +124,63 @@
                     '</div>' +
                 '</div>' +
 
-                '<div class="otd-about-card">' +
-                    '<h4>About</h4>' +
-                    '<p>OldTweetDeck Android brings the classic TweetDeck column experience to Android phones, with customizable columns, Dark and Light Themes, and integrated media support.</p>' +
-                    '<p>This is an unofficial client and is not affiliated with or endorsed by X Corp.</p>' +
+                '<div class="otd-about-section-label">Developer</div>' +
+                '<a class="otd-about-dev-card" href="https://github.com/geoffreymainadigital" target="_blank" rel="noopener noreferrer">' +
+                    '<img class="otd-about-dev-avatar" src="https://github.com/geoffreymainadigital.png?size=96" alt="GMD" onerror="this.style.display=\'none\'">' +
+                    '<div class="otd-about-dev-info">' +
+                        '<div class="otd-about-dev-name">GMD</div>' +
+                        '<div class="otd-about-dev-meta">@geoffreymainadigital · Developer and maintainer</div>' +
+                    '</div>' +
+                    '<span class="otd-about-chevron" aria-hidden="true">›</span>' +
+                '</a>' +
+
+                '<div class="otd-about-section-label">Project &amp; Credits</div>' +
+                '<div class="otd-about-group">' +
+                    '<div class="otd-about-row-item otd-about-row-static">' +
+                        '<div>' +
+                            '<div class="otd-about-row-title">Source Code</div>' +
+                            '<div class="otd-about-row-sub">Private repository (not yet public)</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<a class="otd-about-row-item" href="https://github.com/dimdenGD/OldTweetDeck" target="_blank" rel="noopener noreferrer">' +
+                        '<div>' +
+                            '<div class="otd-about-row-title">Original Project</div>' +
+                            '<div class="otd-about-row-sub">OldTweetDeck by dimdenGD</div>' +
+                        '</div>' +
+                        '<span class="otd-about-chevron" aria-hidden="true">›</span>' +
+                    '</a>' +
                 '</div>' +
 
-                '<div class="otd-about-card">' +
-                    '<h4>Support OldTweetDeck Android</h4>' +
-                    '<p>Enjoying OldTweetDeck Android? Support its continued development.</p>' +
-                    '<p><a class="otd-kofi-link" href="https://ko-fi.com/gmdke" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></p>' +
+                '<div class="otd-about-section-label">Legal &amp; Privacy</div>' +
+                '<div class="otd-about-group">' +
+                    '<div class="otd-about-row-item otd-about-row-static">' +
+                        '<div>' +
+                            '<div class="otd-about-row-title">License</div>' +
+                            '<div class="otd-about-row-sub">MIT License</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<details class="otd-about-licences">' +
+                        '<summary class="otd-about-row-item">' +
+                            '<div>' +
+                                '<div class="otd-about-row-title">Open-Source Licences</div>' +
+                                '<div class="otd-about-row-sub">Third-party libraries and notices</div>' +
+                            '</div>' +
+                            '<span class="otd-about-chevron" aria-hidden="true">›</span>' +
+                        '</summary>' +
+                        '<ul class="otd-about-list">' +
+                            '<li><strong>OldTweetDeck</strong> (dimdenGD) — MIT License</li>' +
+                            '<li><strong>AndroidX Core, AppCompat &amp; Browser</strong> — Apache License 2.0</li>' +
+                            '<li><strong>Material Components for Android</strong> — Apache License 2.0</li>' +
+                            '<li><strong>Kotlin Standard Library</strong> — Apache License 2.0</li>' +
+                        '</ul>' +
+                    '</details>' +
+                    '<div class="otd-about-row-item otd-about-row-static">' +
+                        '<div class="otd-about-row-sub">Session cookies and column preferences stay locally on this device. No analytics or telemetry. Unofficial client, not affiliated with X Corp.</div>' +
+                    '</div>' +
                 '</div>' +
 
-                '<div class="otd-about-card">' +
-                    '<h4>Privacy &amp; Session Data</h4>' +
-                    '<p>Your X login session, cookies, and column preferences are stored locally on this device. Device backup extraction is disabled, invalid SSL certificates are rejected, and this app does not collect analytics or telemetry.</p>' +
-                '</div>' +
-
-                '<div class="otd-about-card">' +
-                    '<h4>Credits &amp; Acknowledgements</h4>' +
-                    '<p>Built on the upstream <strong>OldTweetDeck</strong> project created and maintained by <strong>dimdenGD</strong>.</p>' +
-                    '<p><a href="https://github.com/dimdenGD/OldTweetDeck" target="_blank" rel="noopener noreferrer">github.com/dimdenGD/OldTweetDeck</a></p>' +
-                '</div>' +
-
-                '<div class="otd-about-card">' +
-                    '<h4>Open-Source Licences</h4>' +
-                    '<ul class="otd-about-list">' +
-                        '<li><strong>OldTweetDeck</strong> (dimdenGD) — MIT License</li>' +
-                        '<li><strong>AndroidX Core, AppCompat &amp; Browser</strong> — Apache License 2.0</li>' +
-                        '<li><strong>Material Components for Android</strong> — Apache License 2.0</li>' +
-                        '<li><strong>Kotlin Standard Library</strong> — Apache License 2.0</li>' +
-                    '</ul>' +
-                '</div>' +
-
-                '<div class="otd-about-card">' +
-                    '<h4>Releases &amp; Feedback</h4>' +
-                    '<p><a href="https://github.com/dimdenGD/OldTweetDeck/releases" target="_blank" rel="noopener noreferrer">Open OldTweetDeck Release Page</a></p>' +
-                    '<p><a href="https://github.com/geoffreymainadigital/OldTweetDeck-Android/issues" target="_blank" rel="noopener noreferrer">OldTweetDeck Android Issue Tracker</a></p>' +
+                '<div class="otd-about-coffee-wrap">' +
+                    '<a class="otd-coffee-btn" href="https://ko-fi.com/gmdke" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>' +
                 '</div>' +
             '</div>';
     }
@@ -170,7 +190,16 @@
         var pane = modal.querySelector(".mdl-column-lrg") || modal.querySelector(".mdl-col-settings");
         if (!pane) return;
 
-        // 1. Clean up OldTweetDeck-suffixed checkbox labels (walk all text nodes inside pane)
+        var isGeneralTab = !!pane.querySelector('input[name="theme"]');
+
+        // Ensure General-only action row never appears on Link Shortening or Mute tabs
+        var existingRow = pane.querySelector(".otd-general-actions-row");
+        if (!isGeneralTab) {
+            if (existingRow) existingRow.remove();
+            return;
+        }
+
+        // 1. Clean up OldTweetDeck-suffixed checkbox labels (shared across Light & Dark themes)
         var walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT, null, false);
         var textNode;
         while ((textNode = walker.nextNode())) {
@@ -182,7 +211,7 @@
             }
         }
 
-        // 2. Hide inherited web-client attribution & web version footer (never hide ancestors containing inputs/forms)
+        // 2. Hide inherited web-client attribution & web version footer
         var candidates = pane.querySelectorAll("p, div, span");
         for (var c = 0; c < candidates.length; c++) {
             var el = candidates[c];
@@ -193,40 +222,41 @@
             }
         }
 
-        // 3. Move Import state / Export state into a collapsible Configuration Backup section
-        if (!pane.querySelector(".otd-advanced-backup")) {
-            var buttons = pane.querySelectorAll("button, a.btn, input[type='button']");
-            var importBtn = null;
-            var exportBtn = null;
-            for (var b = 0; b < buttons.length; b++) {
-                var bt = (buttons[b].textContent || buttons[b].value || "").trim().toLowerCase();
-                if (bt === "import state") importBtn = buttons[b];
-                if (bt === "export state") exportBtn = buttons[b];
-            }
-            if (importBtn || exportBtn) {
-                var details = document.createElement("details");
-                details.className = "otd-advanced-backup";
-                var summary = document.createElement("summary");
-                summary.textContent = "Configuration Backup";
-                details.appendChild(summary);
-                var btnRow = document.createElement("div");
-                btnRow.className = "otd-backup-actions";
-                if (importBtn) btnRow.appendChild(importBtn);
-                if (exportBtn) btnRow.appendChild(exportBtn);
-                details.appendChild(btnRow);
-                pane.appendChild(details);
+        // 3. Remove visible Import state / Export state controls (no Configuration Backup section)
+        var buttons = pane.querySelectorAll("button, a.btn, input[type='button']");
+        for (var b = 0; b < buttons.length; b++) {
+            var bt = (buttons[b].textContent || buttons[b].value || "").trim().toLowerCase();
+            if (bt === "import state" || bt === "export state") {
+                buttons[b].style.display = "none";
             }
         }
 
-        // 4. Add compact Support OldTweetDeck Android section at bottom of General Settings
-        if (!pane.querySelector(".otd-general-support") && pane.querySelector('input[name="theme"]')) {
-            var support = document.createElement("div");
-            support.className = "otd-general-support";
-            support.innerHTML = '' +
-                '<div class="otd-general-support-title">Support OldTweetDeck Android</div>' +
-                '<div class="otd-general-support-msg">Enjoying OldTweetDeck Android? Support its continued development.</div>' +
-                '<a class="otd-kofi-link" href="https://ko-fi.com/gmdke" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>';
-            pane.appendChild(support);
+        // 4. Add balanced Reload TweetDeck + Buy Me a Coffee action row (once, General tab only)
+        if (!existingRow) {
+            var row = document.createElement("div");
+            row.className = "otd-general-actions-row";
+
+            var reloadBtn = document.createElement("button");
+            reloadBtn.type = "button";
+            reloadBtn.className = "otd-action-btn otd-reload-btn";
+            reloadBtn.textContent = "Reload TweetDeck";
+            reloadBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                var br = getBridge();
+                if (br && typeof br.reloadApp === "function") br.reloadApp();
+                else window.location.reload();
+            });
+
+            var coffeeBtn = document.createElement("a");
+            coffeeBtn.className = "otd-action-btn otd-coffee-btn";
+            coffeeBtn.href = "https://ko-fi.com/gmdke";
+            coffeeBtn.target = "_blank";
+            coffeeBtn.rel = "noopener noreferrer";
+            coffeeBtn.textContent = "Buy Me a Coffee";
+
+            row.appendChild(reloadBtn);
+            row.appendChild(coffeeBtn);
+            pane.appendChild(row);
         }
     }
 
