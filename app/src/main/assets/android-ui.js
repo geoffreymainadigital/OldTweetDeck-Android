@@ -94,6 +94,11 @@
             else window.location.reload();
         }));
 
+        ul.appendChild(makeItem("otd-coffee", "Buy Me a Coffee", function () {
+            closeDropdown(menu);
+            window.open("https://ko-fi.com/gmdke", "_blank", "noopener,noreferrer");
+        }));
+
         var signOutDivider = document.createElement("li");
         signOutDivider.className = "drp-h-divider";
         ul.appendChild(signOutDivider);
@@ -229,34 +234,6 @@
             if (bt === "import state" || bt === "export state") {
                 buttons[b].style.display = "none";
             }
-        }
-
-        // 4. Add balanced Reload TweetDeck + Buy Me a Coffee action row (once, General tab only)
-        if (!existingRow) {
-            var row = document.createElement("div");
-            row.className = "otd-general-actions-row";
-
-            var reloadBtn = document.createElement("button");
-            reloadBtn.type = "button";
-            reloadBtn.className = "otd-action-btn otd-reload-btn";
-            reloadBtn.textContent = "Reload TweetDeck";
-            reloadBtn.addEventListener("click", function (e) {
-                e.preventDefault();
-                var br = getBridge();
-                if (br && typeof br.reloadApp === "function") br.reloadApp();
-                else window.location.reload();
-            });
-
-            var coffeeBtn = document.createElement("a");
-            coffeeBtn.className = "otd-action-btn otd-coffee-btn";
-            coffeeBtn.href = "https://ko-fi.com/gmdke";
-            coffeeBtn.target = "_blank";
-            coffeeBtn.rel = "noopener noreferrer";
-            coffeeBtn.textContent = "Buy Me a Coffee";
-
-            row.appendChild(reloadBtn);
-            row.appendChild(coffeeBtn);
-            pane.appendChild(row);
         }
     }
 
